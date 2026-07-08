@@ -1,0 +1,6 @@
+127.0.0.1 - - [08/Jul/2026 00:51:15] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [08/Jul/2026 00:51:15] "GET /output.css HTTP/1.1" 200 -
+127.0.0.1 - - [08/Jul/2026 00:51:16] "GET /FakePearl-Regular.ttf HTTP/1.1" 200 -
+127.0.0.1 - - [08/Jul/2026 00:51:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [08/Jul/2026 00:51:29] "GET /output.css HTTP/1.1" 200 -
+127.0.0.1 - - [08/Jul/2026 00:51:30] "GET /FakePearl-Regular.ttf HTTP/1.1" 200 -
