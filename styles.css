@@ -1254,6 +1254,27 @@
     }
   }
 
+
+  .folder-card[data-cat="tool"] .folder-thumb {
+    background: rgb(109 181 136 / 0.12);
+    border-color: rgb(109 181 136 / 0.34);
+  }
+
+  .folder-card[data-cat="tool"]:hover .folder-thumb {
+    border-color: rgb(109 181 136 / 0.65);
+  }
+
+  dialog.folder-dialog.tools-dialog {
+    inline-size: min(calc(100% - 2rem), 620px);
+    border-color: rgb(109 181 136 / 0.36);
+
+    & .folder-badge {
+      background: var(--accent-soft);
+      border-color: rgb(109 181 136 / 0.3);
+      color: var(--accent);
+    }
+  }
+
   @keyframes dialog-in {
     from {
       opacity: 0;
