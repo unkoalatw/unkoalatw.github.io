@@ -944,6 +944,256 @@
   }
 }
 
+
+  /* --- Ambient Drifting Glow (subtle, warm studio palette) --- */
+  .ambient-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .ambient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(95px);
+    opacity: 0.22;
+    will-change: transform;
+    animation: orb-drift 18s ease-in-out infinite alternate;
+  }
+
+  .ambient-orb-1 {
+    inline-size: clamp(280px, 42vw, 560px);
+    block-size: clamp(280px, 42vw, 560px);
+    inset-block-start: -14%;
+    inset-inline-start: -8%;
+    background: #4e9a6c;
+  }
+
+  .ambient-orb-2 {
+    inline-size: clamp(240px, 34vw, 460px);
+    block-size: clamp(240px, 34vw, 460px);
+    inset-block-start: 18%;
+    inset-inline-end: -10%;
+    background: #c58845;
+    opacity: 0.16;
+    animation-duration: 22s;
+    animation-delay: -6s;
+  }
+
+  .ambient-orb-3 {
+    inline-size: clamp(260px, 38vw, 500px);
+    block-size: clamp(260px, 38vw, 500px);
+    inset-block-end: -16%;
+    inset-inline-start: 30%;
+    background: #3f7ca6;
+    opacity: 0.14;
+    animation-duration: 26s;
+    animation-delay: -11s;
+  }
+
+  @keyframes orb-drift {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(28px, -22px, 0) scale(1.06); }
+    100% { transform: translate3d(-24px, 18px, 0) scale(0.95); }
+  }
+
+  /* --- Hero liveliness: avatar glow + subtle tilt + gradient title shimmer --- */
+  .avatar-wrap {
+    position: relative;
+    inline-size: clamp(96px, 14vw, 136px);
+    aspect-ratio: 1;
+    flex-shrink: 0;
+  }
+
+  .avatar-wrap::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border-radius: calc(var(--radius-xl) + 8px);
+    background: radial-gradient(circle at 30% 30%, rgb(109 181 136 / 0.36), rgb(217 160 91 / 0.22) 60%, transparent 78%);
+    filter: blur(18px);
+    opacity: 0.72;
+    transition: opacity var(--dur-normal) var(--ease-out), transform var(--dur-normal) var(--ease-out);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .avatar-wrap .avatar-frame {
+    position: relative;
+    z-index: 1;
+    inline-size: 100%;
+    block-size: 100%;
+    transform: rotate(-2.5deg);
+    transition: transform 280ms var(--ease-out), border-color var(--dur-normal) var(--ease-out);
+  }
+
+  .avatar-wrap:hover::before {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+
+  .avatar-wrap:hover .avatar-frame {
+    transform: rotate(0deg) translateY(-2px);
+    border-color: var(--accent-border);
+  }
+
+  .site-title {
+    background: linear-gradient(110deg, #f3f1ea 20%, #b8e3c7 50%, #f1d1a3 76%, #f3f1ea 96%);
+    background-size: 240% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: title-shimmer 9s ease-in-out infinite;
+  }
+
+  @keyframes title-shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* --- Typewriter Caret --- */
+  .role-line {
+    min-block-size: 1.5em;
+  }
+
+  .typewriter-text::after {
+    content: "";
+    display: inline-block;
+    inline-size: 2px;
+    block-size: 1.05em;
+    margin-inline-start: 3px;
+    vertical-align: -0.15em;
+    background: var(--accent);
+    animation: caret-blink 1s step-end infinite;
+  }
+
+  @keyframes caret-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* --- Interactive Card Spotlight + Category Tints + Staggered Rise --- */
+  .link-card {
+    --card-accent: var(--accent);
+    --card-glow: rgb(109 181 136 / 0.16);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    animation: card-rise 320ms var(--ease-out) backwards;
+    animation-delay: calc(var(--i, 0) * 18ms);
+
+    &[data-cat="game"] {
+      --card-accent: #d9a05b;
+      --card-glow: rgb(217 160 91 / 0.18);
+    }
+
+    &[data-cat="tool"] {
+      --card-accent: #6db588;
+      --card-glow: rgb(109 181 136 / 0.16);
+    }
+
+    &[data-cat="social"] {
+      --card-accent: #72b0e8;
+      --card-glow: rgb(114 176 232 / 0.18);
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      opacity: 0;
+      pointer-events: none;
+      background: radial-gradient(190px circle at var(--mx, 50%) var(--my, 50%), var(--card-glow), transparent 72%);
+      transition: opacity var(--dur-fast) var(--ease-out);
+    }
+
+    & > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    &:hover {
+      border-color: color-mix(in srgb, var(--card-accent) 45%, var(--border-strong));
+      transform: translateY(-2px);
+
+      &::before {
+        opacity: 1;
+      }
+
+      & .link-arrow {
+        color: var(--card-accent);
+      }
+
+      & .link-cat {
+        color: color-mix(in srgb, var(--card-accent) 78%, var(--text-secondary));
+      }
+    }
+  }
+
+  @keyframes card-rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* --- Tech Tag Micro-Interaction --- */
+  .tech-tag {
+    transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    cursor: default;
+
+    &:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-border);
+      color: var(--text-primary);
+    }
+  }
+
+  /* --- Click Ripple --- */
+  .click-ripple {
+    position: fixed;
+    inline-size: 14px;
+    block-size: 14px;
+    margin: -7px 0 0 -7px;
+    border-radius: 50%;
+    border: 1.5px solid rgb(109 181 136 / 0.55);
+    background: rgb(109 181 136 / 0.12);
+    pointer-events: none;
+    z-index: 85;
+    animation: ripple-pop 520ms var(--ease-out) forwards;
+  }
+
+  @keyframes ripple-pop {
+    from {
+      opacity: 0.9;
+      transform: scale(0.6);
+    }
+    to {
+      opacity: 0;
+      transform: scale(4.2);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ambient-orb,
+    .site-title,
+    .typewriter-text::after,
+    .link-card {
+      animation: none !important;
+    }
+
+    .click-ripple {
+      display: none;
+    }
+  }
+
 /* ---------- 4. Utilities ---------- */
 @layer utilities {
   .visually-hidden {
