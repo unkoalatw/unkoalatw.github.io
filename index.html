@@ -2,559 +2,453 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Portfolio</title>
-  
-  <!-- 使用 CDN 優化 Favicon -->
-  <link rel="icon" type="image/jpg" id="favicon-link" href="unkoala.jpg">
-  
-  <!-- 連結本地 CSS -->
-  <link href="./output.css" rel="stylesheet">
-  
-  <!-- 字體 -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
-  
-  <!-- 圖示庫 -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <!-- 函式庫 -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
-
-  <style>
-    @font-face {
-      font-family: 'FakePearl';
-      src: url('./FakePearl-Regular.ttf') format('truetype');
-      font-weight: normal;
-      font-style: normal;
-    }
-
-    /* 聊天視窗調整手柄 */
-    .resize-handle {
-      position: absolute; top: 0; left: 0; width: 20px; height: 20px;
-      cursor: nwse-resize; z-index: 50;
-    }
-    .resize-handle::after {
-      content: ''; position: absolute; top: 6px; left: 6px; width: 8px; height: 8px;
-      border-top: 2px solid rgba(255,255,255,0.3); border-left: 2px solid rgba(255,255,255,0.3);
-      border-top-left-radius: 2px; transition: border-color 0.3s;
-    }
-    .resize-handle:hover::after { border-color: #10b981; }
-
-    /* Cookie 提示 */
-    .cookie-alert {
-      background: rgba(16, 185, 129, 0.1); border-bottom: 1px solid rgba(16, 185, 129, 0.2);
-      font-size: 0.7rem; color: #94a3b8; padding: 8px 12px; display: flex; align-items: flex-start; gap: 8px;
-      animation: fadeIn 0.5s ease;
-    }
-    .cookie-alert i { color: #10b981; margin-top: 2px; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* 恢復預設游標 */
-    body { cursor: auto !important; font-family: 'FakePearl', 'Inter', 'Noto Sans TC', sans-serif !important; }
-    .dock-item, .ctx-item, a, button, .cursor-hover { cursor: pointer !important; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="尾熊 (unkoalatw) 的個人主頁 — 蛋仔派對玩家、創作者與網頁小工具作品集。">
+  <title>尾熊</title>
+  <link rel="icon" type="image/webp" href="data:image/webp;base64,UklGRvACAABXRUJQVlA4IOQCAADwDgCdASpAAEAAPtFYpE0oJSMiKhmdEQAaCWMAy+eD2O3HK3PoN/ex3r7LXuTwSjiO4e3N4yjvF3kIQugI2ff4LwblsgedbMs2BIT94PeNm1rXqDVoxkTux4qEn3HWJF659u1XPV9VpwD8JWlXVIzW+VtLEv8VnloVBdhLkyH2gAD+/mDMSm994YSf5tZRt41WkxbuEx1Kg6m8y1TzYU38fOVY79lf0ivvCG9rSM4h9SvC7qd5kz0bkhk6Kv0j/SjFXUELW695/HYL7j6iQSVBNLb9Lxs98/FF58ZqveB6iTDcDLijjxYmk92DDnEtydrJ6dFNplrq855E6hEzO7mF7juhowsRPcmH/O73LtmYJ80MRpYqYPmEbKXeXzCbFqzxcPvc3rujuNuKzp5Z/y45Zbgx4a1sN7Ii2kg88oMrr4w1OrVX94qDx+iUNUwzmVxXMNmxW0p9av5IYzsVuPOcP99T74f0eq0aWp9hVDHTosgi2KFQsd9HWNLLDD60yCcX+7uYjfVg7GP2DEdYZ0cPHat9C6l4gKUz11X98RTz77X9dmYouPJLNBXsaUmwCA1VkhNqTv+sNXRRUXpMGuIytc3Lft7cmdrmeH9vGBwmHUJGVD+gZJvzz/tfVNZ9MbSh6Y8ysUqTBPhmdZtraqEvo+OnDYnXjVjONjrxU36PQjN4APtBuuEkDLw84cKchbybfP6jcWKU3g/+KrYuz4DVb5Pg1pW35NrZ2mZtUPN/NBh/IVw4nStvcH9iZ+kDfpEnsSbzzBQQievi/r5FHJLbEur1bfWgONNyCVj6qCyF9ZOl72LgSst8fTreuNrtS1OLipHV+6Hiy1y4sk28YT6541XM3USNS11+1JHPkHuSkVM8cVlkYg7wENHvo4OABAjCgm+z/1Wi5+cqqbbAZhoZwlqvbSw0o/IKd68wcazg8uUUE/Xuf4+y44lZWlWTjkdeY1Cal4rXH8OeHEzEvta5x8AAAA==">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
 </head>
-<body class="font-sans min-h-screen relative selection:bg-indigo-500 selection:text-white">
+<body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
-  <!-- ==================== CONFIGURATION ==================== -->
-  <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbw1J5DNcuCTfTGeQXhosPZYOW0MAfXDCNBHIi7rQTQMw7Nrfieuc4XEw0diuQkQ6XdUPg/exec";
-    
-    // CDN 配置：請確保用戶名與倉庫名正確
-    const CDN_CONFIG = {
-      user: "unkoalatw",
-      repo: "home",
-      branch: "main" // 或是 "master"
-    };
-
-    /**
-     * 自動將圖片路徑轉換為 jsDelivr CDN 格式
-     * @param {string} url 原始圖片連結
-     * @returns {string} 加速後的連結
-     */
-    function toCDN(url) {
-      if (!url || typeof url !== 'string') return url;
-      // 如果已經是絕對路徑、Base64 或 Blob，則不處理
-      if (url.startsWith('http') || url.startsWith('data:') || url.startsWith('blob:')) {
-        // 如果是 raw.githubusercontent 也可以轉換為 CDN 提速
-        if (url.includes('raw.githubusercontent.com')) {
-           return url.replace('raw.githubusercontent.com', 'cdn.jsdelivr.net/gh')
-                     .replace(/\/main\//, '@main/')
-                     .replace(/\/master\//, '@master/');
-        }
-        return url;
-      }
-      // 處理相對路徑 (例如 ./img/pic.jpg -> img/pic.jpg)
-      const cleanPath = url.replace(/^\.\//, '');
-      return `https://cdn.jsdelivr.net/gh/${CDN_CONFIG.user}/${CDN_CONFIG.repo}@${CDN_CONFIG.branch}/${cleanPath}`;
-    }
-  </script>
-  <!-- ======================================================= -->
-
-  <!-- 1. 優雅進場 Preloader -->
-  <div id="preloader">
-    <div class="loader-content">
-      <div class="text-3xl font-bold text-white tracking-widest mb-2 font-mono">SYSTEM LOADING</div>
-      <div class="text-xs text-slate-500 font-mono mb-4">INITIALIZING ASSETS...</div>
-      <div class="loader-bar"><div class="loader-progress" id="loader-progress"></div></div>
+  <!-- 隱藏終端機 (Ctrl + /) -->
+  <section id="terminal-overlay" class="terminal-overlay" aria-label="秘密終端機" aria-hidden="true">
+    <div class="terminal-head">
+      <span>&gt;_ 終端機</span>
+      <span>按 Ctrl + / 關閉</span>
     </div>
-  </div>
-
-  <!-- 背景特效 -->
-  <div class="gradient-bg">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
-  
-  <!-- UI 元件 -->
-  <div id="scroll-progress" class="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500 z-50 transition-all duration-100" style="width: 0%"></div>
-  
-
-  <!-- 終端機 -->
-  <div id="terminal-overlay" class="fixed top-0 left-0 w-full h-1/2 bg-[#0f172a]/95 backdrop-blur-xl z-[10000] border-b border-indigo-500/30 shadow-2xl flex flex-col p-6 font-mono text-sm text-indigo-300 overflow-hidden transition-transform duration-300 -translate-y-full">
-    <div class="flex justify-between items-center mb-4 border-b border-indigo-500/20 pb-2 select-none">
-      <span class="flex items-center gap-2"><i class="fas fa-terminal"></i> SECRET_TERMINAL_ACCESS</span>
-      <span class="text-slate-500 text-xs">Press 'Ctrl + /' to close</span>
+    <div id="terminal-output" class="terminal-output" aria-live="polite">
+      <div>系統已就緒，輸入 help 查看可用指令。</div>
     </div>
-    <div id="terminal-output" class="flex-1 overflow-y-auto space-y-1 pb-4">
-      <div>> System initialized.</div>
-      <div>> Type 'gravity' to start physics engine.</div>
-    </div>
-    <div class="flex items-center gap-2 text-white">
-      <span class="text-indigo-400">visitor@portfolio:~$</span>
-      <input type="text" id="terminal-input" class="bg-transparent border-none outline-none flex-1 font-mono text-white placeholder-slate-600" placeholder="Type command..." autocomplete="off">
-    </div>
-  </div>
+    <form id="terminal-form" class="terminal-form">
+      <label for="terminal-input" class="visually-hidden">輸入終端機指令</label>
+      <span aria-hidden="true">visitor@home:~$</span>
+      <input id="terminal-input" type="text" placeholder="輸入指令..." autocomplete="off">
+    </form>
+  </section>
 
-  <!-- 卡片展開層 -->
-  <div id="card-overlay" class="card-overlay">
-    <div class="card-expanded" id="expanded-content"></div>
-  </div>
-
-  <!-- 聊天視窗 -->
-  <div class="chat-window" id="chat-window" style="width: 320px; height: 450px;">
-    <div id="chat-resize-handle" class="resize-handle" title="Drag to resize"></div>
-    <div class="chat-header">
-      <div class="flex items-center gap-2 ml-4">
-        <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
-        <span class="font-bold text-emerald-400 text-sm">Live Chat</span>
+  <main class="page-shell">
+    <!-- 個人簡介區 -->
+    <header class="hero physics-body">
+      <div class="avatar-frame">
+        <img src="data:image/webp;base64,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" alt="尾熊的頭像" width="136" height="136" fetchpriority="high" decoding="async">
       </div>
-      <button onclick="toggleChat()" class="text-slate-400 hover:text-white"><i class="fas fa-times"></i></button>
-    </div>
-    <div id="chat-notice-area"></div>
-    <div class="chat-messages" id="chat-messages">
-      <div class="text-center text-xs text-slate-500 my-4">Start a conversation</div>
-    </div>
-    <div class="chat-input-area">
-      <input type="text" id="chat-input" placeholder="Type a message..." class="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-emerald-500" onkeydown="if(event.key==='Enter') sendMessage()">
-      <button onclick="sendMessage()" class="w-10 h-10 bg-emerald-600 rounded-lg text-white hover:bg-emerald-500 transition"><i class="fas fa-paper-plane"></i></button>
-    </div>
-  </div>
-
-  <!-- 懸浮工具列 (Dock) -->
-  <div class="floating-dock">
-    <button class="dock-item" aria-label="Home" data-tooltip="HOME" onclick="window.scrollTo({top:0, behavior:'smooth'})">
-      <i class="fas fa-home" aria-hidden="true"></i>
-    </button>
-    <button class="dock-item" aria-label="Work" data-tooltip="WORK" onclick="document.getElementById('links-container').scrollIntoView({behavior:'smooth'})">
-      <i class="fas fa-layer-group" aria-hidden="true"></i>
-    </button>
-    <button class="dock-item" aria-label="Skills" data-tooltip="SKILLS" onclick="document.querySelector('.marquee-container').scrollIntoView({behavior:'smooth'})">
-      <i class="fas fa-code" aria-hidden="true"></i>
-    </button>
-    <div class="w-px h-6 md:w-6 md:h-px bg-white/10 self-center mx-1 md:my-1 md:mx-0"></div>
-    <button class="dock-item" aria-label="Terminal" data-tooltip="TERMINAL" onclick="toggleTerminal()">
-      <i class="fas fa-terminal" aria-hidden="true"></i>
-    </button>
-    <button class="dock-item" aria-label="Chat" data-tooltip="CHAT" onclick="toggleChat()">
-      <i class="fas fa-comment-dots" aria-hidden="true"></i>
-      <span id="dock-chat-badge" class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full hidden animate-ping"></span>
-    </button>
-    <button class="dock-item" aria-label="Toggle Sound" data-tooltip="SOUND" id="dock-sound-btn">
-      <i class="fas fa-volume-mute" aria-hidden="true"></i>
-    </button>
-  </div>
-
-  <!-- 自定義右鍵選單 -->
-  <div id="context-menu">
-    <div class="ctx-item cursor-hover" onclick="location.reload()">
-      <i class="fas fa-sync-alt w-4"></i> Reload System
-      <span class="ctx-shortcut">F5</span>
-    </div>
-    <div class="ctx-divider"></div>
-    <div class="ctx-item cursor-hover" onclick="initGravity()">
-      <i class="fas fa-apple-alt w-4"></i> Gravity Mode
-    </div>
-    <div class="ctx-item cursor-hover" onclick="toggleSound()">
-      <i class="fas fa-music w-4"></i> Toggle Sound
-    </div>
-  </div>
-
-  <main id="main-content" class="relative z-10 max-w-6xl mx-auto px-6 py-24 pb-32">
-    <!-- Header -->
-    <div class="flex flex-col-reverse lg:flex-row items-center justify-between mb-32 gap-16 opacity-0 animate-fade-up" style="animation-delay: 0.2s;">
-      <div class="text-center lg:text-left flex-1 space-y-8 physics-body">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 text-xs font-semibold tracking-wider text-indigo-300 bg-indigo-500/10 rounded-full border border-indigo-500/20 cursor-hover transition hover:bg-indigo-500/20">
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
-          </span>
-          AVAILABLE FOR HIRE
-        </div>
-        <div class="space-y-4">
-          <h1 class="text-4xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-white leading-tight">
-            Hello, I'm <br/>
-            <span id="site-title" class="hack-text text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-emerald-400 cursor-hover">Loading...</span>
-          </h1>
-          <div class="text-lg md:text-2xl text-slate-400 font-light h-8 font-mono">
-            > I am a <span id="typewriter" class="gradient-text-anim font-bold typing-cursor"></span>
+      <div class="hero-body">
+        <div class="hero-top">
+          <div>
+            <h1 class="site-title">尾熊</h1>
+            <p class="role-line">開發者 · 玩家 · YouTuber</p>
           </div>
+          <nav class="social-row" aria-label="社群連結">
+            <a class="icon-btn" href="https://github.com/unkoalatw" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.56 2.35 1.11 2.92.85.09-.66.35-1.11.63-1.37-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.49A10.21 10.21 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>
+              <span>GitHub</span>
+            </a>
+            <a class="icon-btn" href="https://www.youtube.com/channel/UCizOHn5MJ7LV0aNwTtreGsg" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.26 5 12 5 12 5s-6.26 0-7.82.42A2.5 2.5 0 0 0 2.42 7.2 26.2 26.2 0 0 0 2 12a26.2 26.2 0 0 0 .42 4.81 2.5 2.5 0 0 0 1.76 1.77C5.74 19 12 19 12 19s6.26 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77A26.2 26.2 0 0 0 22 12a26.2 26.2 0 0 0-.42-4.81ZM10 15V9l5.2 3L10 15Z"/></svg>
+              <span>YouTube</span>
+            </a>
+            <a class="icon-btn" href="mailto:artisiworld0815@gmail.com" aria-label="電子郵件">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>信箱</span>
+            </a>
+          </nav>
         </div>
-        <p id="bio-text" class="text-base md:text-lg text-slate-400 max-w-lg mx-auto lg:mx-0 leading-relaxed whitespace-pre-line">Fetching profile data...</p>
-        <div id="social-links" class="flex gap-6 justify-center lg:justify-start pt-4 physics-body flex-wrap"></div>
-      </div>
 
-      <div class="relative group physics-body">
-         <div class="absolute inset-0 bg-gradient-to-tr from-indigo-500 to-emerald-500 rounded-[2rem] blur-2xl opacity-40 group-hover:opacity-60 transition duration-700"></div>
-         <div class="relative w-64 h-64 md:w-72 md:h-72 lg:w-96 lg:h-96 glass-card rounded-[2rem] p-3 overflow-hidden cursor-hover rotate-3 group-hover:rotate-0 transition duration-500">
-            <!-- Avatar 將透過 JS 設定並套用 toCDN -->
-            <img id="avatar-img" src="" class="w-full h-full rounded-[1.5rem] object-cover pointer-events-none">
-         </div>
-      </div>
-    </div>
+        <p class="bio-text">被蛋仔搞到破防然後還繼續玩的一個人。
+發誓絕對孝忠於木馬本人。
+對於假叛逆（尾熊）嚴厲斥責。
+希望有人能陪獨居老熊。</p>
 
-    <!-- 卡片連結區 -->
-    <div class="mb-32 opacity-0 animate-fade-up" style="animation-delay: 0.4s;">
-      <div class="flex items-center justify-between mb-8">
-        <h2 class="text-2xl md:text-3xl font-bold text-white tracking-tight">Selected Work</h2>
-        <div class="h-px bg-slate-800 flex-1 ml-8 opacity-50"></div>
-      </div>
-      <div id="links-container" class="grid grid-cols-1 gap-6">
-        <div class="col-span-full text-center py-20">
-          <div class="animate-spin w-10 h-10 border-4 border-indigo-500 border-t-transparent rounded-full inline-block"></div>
+        <div class="hero-meta-row">
+          <button type="button" class="uid-chip" id="copy-uid-btn" title="點擊複製 UID">
+            <span class="uid-label">蛋仔派對 · 叛逆灬尾熊</span>
+            <span>UID 0427913392</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          </button>
         </div>
       </div>
-    </div>
+    </header>
 
-    <!-- 技能牆 -->
-    <div class="mb-20 py-12 opacity-0 animate-fade-up" style="animation-delay: 0.6s;">
-      <p class="text-center text-slate-500 text-sm tracking-widest uppercase mb-8">Technologies</p>
-      <div class="marquee-container overflow-hidden relative w-full">
-        <div class="marquee-content flex gap-16 w-max items-center">
-          <div class="flex gap-16 items-center text-4xl md:text-5xl text-slate-600">
-            <i class="fab fa-html5 hover:text-orange-500 transition duration-300 hover:-translate-y-2 cursor-hover"></i>
-            <i class="fab fa-css3-alt hover:text-blue-500 transition duration-300 hover:-translate-y-2 cursor-hover"></i>
-            <i class="fab fa-js hover:text-yellow-400 transition duration-300 hover:-translate-y-2 cursor-hover"></i>
-            <i class="fab fa-react hover:text-cyan-400 transition duration-300 hover:-translate-y-2 cursor-hover"></i>
-            <i class="fab fa-vuejs hover:text-green-500 transition duration-300 hover:-translate-y-2 cursor-hover"></i>
-            <i class="fab fa-node hover:text-green-600 transition duration-300 hover:-translate-y-2 cursor-hover"></i>
-            <i class="fab fa-python hover:text-yellow-300 transition duration-300 hover:-translate-y-2 cursor-hover"></i>
-            <i class="fab fa-git-alt hover:text-orange-600 transition duration-300 hover:-translate-y-2 cursor-hover"></i>
+    <!-- 緊湊型連結與作品目錄 -->
+    <section id="works" class="directory" aria-labelledby="works-heading">
+      <div class="directory-header">
+        <div class="section-heading">
+          <h2 id="works-heading">作品與連結</h2>
+          <span id="links-count" class="count-tag">21</span>
+        </div>
+
+        <div class="directory-controls">
+          <div class="filter-group" role="group" aria-label="分類篩選">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">全部</button>
+            <button type="button" class="filter-btn" data-filter="game" aria-pressed="false">遊戲</button>
+            <button type="button" class="filter-btn" data-filter="tool" aria-pressed="false">工具</button>
+            <button type="button" class="filter-btn" data-filter="social" aria-pressed="false">頻道</button>
           </div>
-          <!-- 重複內容以實現無縫滾動 -->
-          <div class="flex gap-16 items-center text-4xl md:text-5xl text-slate-600">
-            <i class="fab fa-html5 hover:text-orange-500 transition duration-300 hover:-translate-y-2 cursor-hover"></i>
-            <i class="fab fa-css3-alt hover:text-blue-500 transition duration-300 hover:-translate-y-2 cursor-hover"></i>
-            <i class="fab fa-js hover:text-yellow-400 transition duration-300 hover:-translate-y-2 cursor-hover"></i>
-            <i class="fab fa-react hover:text-cyan-400 transition duration-300 hover:-translate-y-2 cursor-hover"></i>
-            <i class="fab fa-vuejs hover:text-green-500 transition duration-300 hover:-translate-y-2 cursor-hover"></i>
-            <i class="fab fa-node hover:text-green-600 transition duration-300 hover:-translate-y-2 cursor-hover"></i>
-            <i class="fab fa-python hover:text-yellow-300 transition duration-300 hover:-translate-y-2 cursor-hover"></i>
-            <i class="fab fa-git-alt hover:text-orange-600 transition duration-300 hover:-translate-y-2 cursor-hover"></i>
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <label for="search-input" class="visually-hidden">搜尋作品或連結</label>
+            <input id="search-input" class="search-input" type="search" placeholder="搜尋名稱..." autocomplete="off">
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- Footer -->
-    <footer class="text-center text-slate-500 text-sm pb-10 border-t border-slate-800/30 pt-8 opacity-0 animate-fade-up" style="animation-delay: 0.8s;">
-      <p class="mb-4">&copy; <span id="year"></span> <span id="footer-name" class="text-slate-300">Me</span>.</p>
-      <div class="flex justify-center gap-6 text-xs">
-        <a href="privacy.html" class="hover:text-emerald-400 transition-colors duration-200 relative group">Privacy Policy<span class="absolute -bottom-1 left-0 w-0 h-px bg-emerald-400 transition-all group-hover:w-full"></span></a>
-        <a href="terms.html" class="hover:text-emerald-400 transition-colors duration-200 relative group">Terms of Service<span class="absolute -bottom-1 left-0 w-0 h-px bg-emerald-400 transition-all group-hover:w-full"></span></a>
-        <a href="disclaimer.html" class="hover:text-emerald-400 transition-colors duration-200 relative group">Disclaimer<span class="absolute -bottom-1 left-0 w-0 h-px bg-emerald-400 transition-all group-hover:w-full"></span></a>
-      </div>
+      <div id="links-grid" class="links-grid"></div>
+    </section>
+
+    <!-- 常用技術 -->
+    <section id="skills" class="tech-strip" aria-label="常用技術">
+      <span class="tech-label">常用技術</span>
+      <span class="tech-tag">HTML</span>
+      <span class="tech-tag">CSS</span>
+      <span class="tech-tag">JavaScript</span>
+      <span class="tech-tag">React</span>
+      <span class="tech-tag">Vue</span>
+      <span class="tech-tag">Node.js</span>
+      <span class="tech-tag">Python</span>
+      <span class="tech-tag">Git</span>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="site-footer">
+      <p>&copy; <span id="year">2026</span> 尾熊</p>
+      <nav class="footer-links" aria-label="網站政策">
+        <a href="privacy.html">隱私權政策</a>
+        <a href="terms.html">服務條款</a>
+        <a href="disclaimer.html">免責聲明</a>
+      </nav>
     </footer>
   </main>
 
+  <!-- 懸浮工具列 -->
+  <nav class="floating-dock" aria-label="快速導覽">
+    <button type="button" class="dock-item" aria-label="回到頂部" data-tooltip="頂部" id="dock-home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+    </button>
+    <button type="button" class="dock-item" aria-label="跳至作品區" data-tooltip="作品" id="dock-works">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+    </button>
+    <button type="button" class="dock-item" aria-label="跳至常用技術" data-tooltip="技術" id="dock-skills">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
+    </button>
+    <div class="dock-divider" aria-hidden="true"></div>
+    <button type="button" class="dock-item" aria-label="開啟終端機" data-tooltip="終端機" id="dock-terminal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6M12 19h8"/></svg>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-    // 初始化 Favicon 的 CDN
-    const fav = document.getElementById('favicon-link');
-    if(fav) fav.href = toCDN(fav.getAttribute('href'));
+    (() => {
+      const CATEGORY_LABELS = {
+        game: "遊戲",
+        tool: "工具",
+        social: "頻道",
+      };
 
-    let typingWords = ["Creative Developer", "Designer"]; 
-    let isMuted = true;
-    let audioCtx;
-    let isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+      const LINKS = [{"title":"陪玩代打","url":"https://unkoalatw.github.io/Gamepro/","category":"game","image":"data:image/webp;base64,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"},{"title":"YT丨尾熊","url":"https://youtube.com/channel/UCizOHn5MJ7LV0aNwTtreGsg?si=tntJ8JwiKPSLCBRd","category":"social","image":"data:image/webp;base64,UklGRmACAABXRUJQVlA4IFQCAAAwEgCdASqMAIwAPt1urU+op6SiKraIKRAbiU3bq+7E9IHi+wmtwHrS9FV1DvoAeWp7PP7b5THcNPpl+VC5Dhaenydlmx93j5ejq6gEa1b9mhYgYe1LYyoNQHenrKzuznr37E2p74a/BrZ+8Mn7/cfvYf4GIIUXNIuxx6QpDhMTcjoj652TWvXQOEK8jQwTPeg9dQGUCHC09PXAAP71Cwg3ADU+7n4JBzk/Xmitn+Icn9r9Rlc4Z7MfVRhhi1dQHD9mGiY0hKcM75b8uoHF16/whgDWvUolA3TLg5LFW9XRFHIzJUJ6flk0QKhyIk1LogAh/8LndzPS5SQ1nzNyrp4WNqD0ny6ebDgktQn+iYWjM1DIrNJKvSwA8IbaHDIIhJ/DT4YT7/GAY1PlVcar0YV8vAkP1vZGfMCRa/+dC48FGuM0Bzcs/pt5VEfWYCbrL+WiOY2XuU6TZYEfQ9Fb0Rf3MqT0F+cHdaQwgo2xLl48IKCfbmQATzcCY4daYTsPBvoYv6jZVnXFQsi3A/IKZyprs6Fx4alu3urZemODNDkffVn/ii+4oO4eer5lLiZmbDhq+gYt9eFlvlBI4k9fZUd3iailU2eKOAj69GpRBeQ5fj1wFaA7Bz9WJ9eiIagfpBFymjzxozAm9R3R4M8sickWnlRIU4+l5xShc7zEc3Uu3RawIDT3zAzey/w+p64y6d0W77lDXgNzJTqDmkIplMeg2163ubsQw4f5PbbhkyOvbS6N3A0KPV0DZJRgwf/6WtGwSX/cntXegBcjI8dXSFAAAAAAAA=="},{"title":"TikTok","url":"https://www.tiktok.com/@koala.artistworld","category":"social","image":"data:image/webp;base64,UklGRioEAABXRUJQVlA4IB4EAABwGwCdASqCAIwAPt1qsFEopiUnJfIp0RAbiU3bq/HGQMN8Tyk/ZPjnI3/A9fnoa8UDpE+Yj9j/2Z92X0b+gB/Vepa9CXy3fZS/cv0xrxXr67jZb2mkaZHlPlY0SJ80XeZA8j+6igPzWYBLsNkx/RjdA6LngW6d6we7iRdX3+KVur+VOHvUO8//W3+2uJECLtRlkmoyos3AQYOIV6AnN9ZtlNcjvy4whDvpYIlqX/kzePi8F5Bcam7rfCy22jnnuzyQQOJ52vqM11gvG7lMetM2AptucTFNH0tzx3NPHq2M75e1dAAA/vS8MSOsnCER/bBRqJBxSGT7YbiWEp854AxswP1gg+dv3pjGhyk7V/+hT8KOI1r/a3+0/vRXr0E90ATn/U3mGV+9Kl/FfEyb9nyNX56wJp+4EZwnyBlSIhUBSuXibXpwNpDvrGEc+snov9SDAM6684cECbT6n2+cknrtMIAm5m1AfgSoiwjFJ8uNr4uE6LrUPsr4GvgB3KdXGvbYvs0qkWbXJ5Uaf9vrI85h4eYAsSTlfgercCCFmjrxPqvPUOiMANfM6rrnlmSRIkNCfzBL/iV1azHROcMVtG/zw2g32Ckq8odtRNE01vThMZauvAL8A5uCscjUHzet/tS8X9P+Vz4K3UUbDCefX1v4aeKSPaW72vEdyNXPNz1h4n6jrbne/58Gvi/Tp8IHSbyj+N5scLx0JHQE6LNqZcDUdZ3pfIDV9KO81GVDBsP//5zuX2nUCZqAgt0OFdjdhkOelAGzqpjYmDJoeUj2r42m1fdLWItdJfr/BRlHrdwWqdSGP487Yb4wA72Fpz2ci1tLk23MPC0H+3qjWt4ORhebZIRKu0urbb/+8Kk8qn2+K5mumAgtB0BP+JBcyvLyyAwt8qpPj3PUBjIC0Q/z8/8PM64t5BgpPrACpGjs6QFwiauaKt7jZD+/kaCyhLL1QlwT7RB8JDtggOfOCPXZhGAH8TLAJ6RlYm2CYINkgZ3Y0sCblgdSPA/o1ml5U9bWu7g1RAOjIUtiHDaMqyB/yYEYyZrL13rI/B8AP6gvjmVbp+ZFnOCpeL2pLdFRxnpQrwArZAcrzpVc0haCfXBW9uW4oChoRiEv2UK6lJtyWOxjJvCo92RWvz5eWJhUnM1C9zBA+XAGRg5vFRgWAD9skpLMZLN0k9ygO80awOFIHA2v70BqNBsH5pc1h7ST2OU+tWb7X1VpIiY4cGZuS7/gMW9zkBl/hbi4HbtuvfvSENJh4N71Ah3lMHfdUOAeDrhVFIDAo6E9qqn5eCA72/ttT00fx3v0nj+wQrGDgM/49LfOwb05UyXCFLse/gPikXl917ON84lQCnLaSAobklCZXMfyo35+CkTjyx4oJw4iyNrF1K2jyHA0rIaB+koAAAAA"},{"title":"Discord","url":"https://discord.com/invite/PFJN49YQZM","category":"social","image":"data:image/webp;base64,UklGRuQDAABXRUJQVlA4INgDAABwGwCdASqNAIwAPt1iqE2ov6QiK9XsE/AbiWIAz5knD7fVcqePF7zb8eYDzkfSJ/l99R9ADph8hC8ubyJ8ocCuU1fBXHF/vrd46cNdGJWu/ZP914zRVd3Dlv3QMiXP/WXJpC1WT0o/gYqreJHwdJmXMN9J8h3Uu1VN0ZQTUxC2IVArvO9GlEvF2HGRIIhmO7vX4Heo+5wLo7SkI1WtuuUI556lrMYFeFGQTlaXtspe8iSdPgGaJ436MS7wGzMvMRF+RZtHyGv/5PIpQts99WQsfrrSDH1JjMQRhzkqFn74UCUuPgAA/lnlaA8JF//ElaR0rbA/eyv+IxKqFNxRgc24s9iGb1g1/fnUhv3ruMoauFhQF1lgri8+4Y4mU971LeA1SC1RFY5lxP0nnty1mIMD/klgqCMTBcpQiDK9wSYfaLjn6TAqylKfPxeINdzI9tKyW+P3LCzHXqrZDVit9h4Bb1pxOyKItUTGMpHSQch03mUUNzV/HUroUZgrDW9npD+EBgwycyo+HMJ+F+PdtkW9LYrOwBoRrUxyqd1WxSTltCtvZ3r6Ii1imO1ELlqsrha2RQAE9kSgz9nZiiAVH27m497ifxqk6B8RR9FHmqjGMInWO/WHhouIkw0kBCaYnlhevobHEmOSwfCpfLNm/zumjQEuamyWO7+co5pV2ziDim+kDGsXtNVfx/zks70vxAIX/iYzHFcdgzl2BX8gFP05BBlk/V4WCufFp+P+ngBEMavjRckRGX9Hhv3QyGa7YMmAMrmPyZZDpPAAt54cpUFLf/dawgDPs2UbrSPT8u8B7+nO183WXoD7gnP4sIwhDHPdINKe8R9Ha8Qp1TDwD63VYQW+rPRwr7yPKwCc6Jj8E9812fWwDfQRXX4nLrBF1ZQPkcADa82u5EdwRCJalDafEd/LYIOAOho2qP0P+eq89tSlsJNpAfQqBs52xqxc5cEUyhhl0HGFf/kGKOiKQyoFu4gi7abRewgrorXINESu81MaXDO1DSZNoBKlr4pvk7PqIalFJELvz2Y6ggEjsuvGJoysb28odl5HCZPkKvgx+F4k6lbVoDKs5/jS5BmsJ9p2NbmF0dG5iImxrYkmkKjintfaZiQuOd4mMyu9R6MtuwgbXImWAxVq7FWVVjWBntYjTJfbq5T/hXPlWUkC9db2vX3n25p0q3szd0333s1/AyxUYSiZx+06nL/G+fDlQtjKQrsdOwOFtWlNFnHqPcpY++MzTnE3/cR/DBPXi8d2bFdp2nMzbkY2lvLkAAAFCTykEqhfouJNn6gj66waD2LeVmsqiLcAAAA="},{"title":"綠簷","url":"https://unkoalatw.github.io/org","category":"tool","image":"data:image/webp;base64,UklGRlQEAABXRUJQVlA4IEgEAADwFwCdASqMAIwAPt1or1IopaQipHdJeRAbiWNu4XSW+l2W253PJaa5vMGAV2bdbzvR+HSjxqm1SlXw0TyPfVgwNTDsqKjyD/IMf8P/xWCBkHGJ7V2TBCI7IQ9zM7Kom7PAG3sfDvDkMsB3TMbvfDy8IsJgpPd2LzvPh2PL6RH0Y4VO65WK4T/o0gg+UFTxYs27mvCWJ4tqi9gzyFbspGVye2CHdGlRPd+f+r2pv3qwyfxOODQAwUcoQtbsN8FFAwVHksiBgqPHQAD+/uPoAw1ACs3cuQXKfzVjGEAHlKRu54geV/pLHEw/8ExJe3tvG758aXOmw91wCo0NX9fA/D6621eukwDF+4glD9gtgijGi9Er/Kif4VH6/gateUDi62YMenPJsEdxFrYiO2CNPXtwsb8oMJQzFaR/tg8/atB4dFc0bDUn3MI9KX1ZLkrWA4YeC1Fc3iXz3ko/00RaXqVuF8pR9e+wjtYToA+njceJH+M4tMXJICwQ9NFFVqYBaID9LeadssdjUP8PnF5Pn3I5GgEGTeJ9gX97fcJSXr0eoyzE6974OZDElYbK9LPiExZEx9lXDY4Ws39ZQfqP+RDmsmbXXIIkLmnGgscvBfw446hdsPcKzXxL0s7Olng5fDDOcvqO/78OOM4JU8VI+iNjcq6PCbpa03MKQe5m7cyQ0LH+Z5/GBgLBz+f8OSKtf1R0xJ+Cwflm+GnG16Yt0uplLEULVConA6s4QWiU68VQZgeBX5W44m//R0uuJlE8bONALu8B1Fcl2iI3FLUwuGGY6ptUqkjqs/qOvniN8kf6iHKcYtv0nuUwFt93Y2RbieIu0FWdZv/+kpT6Aj9JPhP81lpTstB2s6lpa6e1XGx2oLkW7DiaJ0gzTV9lyW8/F/NQQDhBVWvWU0D/1LblOCLZfMvRPoh6Bb22f1OSy+UAoLEzyMU7CVct9sh0FHF8+WJmYwgjhmVn6QtSrzMHn3vALIxGwlBafI/ZkPbNnt19if6wElYFvj+4ZdSzFbn70LKg/g/9Ao4lxi6Oer84d1z/ObbDqNpre2KNGfRprvAKeKbqcSGn2xhrNVXyCaEb92Y2DkV0Inpy+PKoBB0/P62NpLDlp/jMFs7HFavLjXb7xC6SgIKfvTCyJnTs0r8v0S0C2wfrUMPWzyltOlx9yVZF28u5mAwIgz2c2liIT9ukHfXXTP9I66SAt391UERx1EG7ghTMXliofuv+PI55I4Z0Yxdm1pNzLm3VCCRDjJVCVXzTfnnCM3mrPU7riA7mSZrc11hS77LUD3okqA8aj/+dk7IAk49g28oFheG+v9zNdrQeIfOdj5ARbc2Xofa1FFyw648W98e5umiBdlkj1lSYenvL4t6EsizJv7tflJ+5rXZxtca8GrWfOTOOjyZDG+LCma92aM4uoMrXpyXb9ooL9xN05XAxG00WWuzY5v5oB2y5bg4AAAAA"},{"title":"直播中心","url":"https://unkoalatw.github.io/livetools/","category":"tool","image":""},{"title":"網址縮短器","url":"https://unkoalatw.github.io/miniurl/","category":"tool","image":"data:image/webp;base64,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"},{"title":"填空題系統","url":"https://unkoalatw.github.io/QuizBankApp/","category":"tool","image":"data:image/webp;base64,UklGRqICAABXRUJQVlA4IJYCAACQDwCdASqMAIwAPt1us1KopqSiozn4cRAbiWdu3SYUvSIMDswzAlXwzDx0ahQb80DMXiBkWndAg7WOseor7YE5LJCXumAAl3yAMFTbLBqd5gy0iVXThZVjlcgeUXe/kvOADD+EvLbMH/iSiIUaKQlKSiJZxjNC4m3vg4CfDr7EZcEaaBkwAP7zBAzoAjT1ALbOlvNgiASuzMUYCu6BgokpiklXuJXM+cf54tnUQP494x/sfrKPmdjgpbtdkLbPX4L4nDWs7gp1O6+BDZdhWexBXHobx2+yYznL1ZUN7HKcTu/2f6fwN2vZDS4L8/lEukTn5cYlj/QQ8+IbGMViVMiVGmrS1H3aqOjxH4HhAolC8gs+kQBG9FlPakwk2wyyNGMyQqJirT1LrHP134Keq9y6f0Ek0Kbw42PXezBO7BZUV4GEA1Mh7R7NsHvprMfCn95Wnhqlah22lmTrFNijg7sVzSu+0Ukd21Y/D0r5MSEyJM89W3E/hyWu6au6WFhgopR5LdVKGWB8ZhRxGCf8iE0tq2s5u0totBH5/OAI5jpEyHLRiSy0y/9BESC2A5LzrgIdMszhntwpqNc2VpImqyA+8c4neE7L6KQKmTnQ7tehr1EPUH82TwCvoaRU8WDZ6epbGWIZV45WwmrOiiwRm5ak9E4OqjkZvR4wIy7nxLZDq0ZjTHoToaW7egYb1fqN9Zd7J6iWVv/tXp4Y23XNuaMp4dusZ2Xyn/SvAz7srjeCKGwCElunMj+OlxYbXw73bRPf4Jk3TfouLX7Fl2vfoZyZZf1fuJn1bXyk9vdRehmSTjvLlP5gHxRsZRpT8LZM1pdR5N5l3VueDChV2pWPrEnK/+H+iQXWQEjWkbJzwoyYKAA9gAAAAA=="},{"title":"象棋","url":"https://unkoalatw.github.io/BoardGame/","category":"game","image":"data:image/webp;base64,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"},{"title":"3D 尾熊","url":"https://unkoalatw.github.io/unkoala3d/","category":"game","image":"data:image/webp;base64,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"},{"title":"2048","url":"https://unkoalatw.github.io/2048","category":"game","image":"data:image/webp;base64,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"},{"title":"數獨","url":"https://unkoalatw.github.io/Sudoku/","category":"game","image":"data:image/webp;base64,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"},{"title":"白板","url":"https://unkoalatw.github.io/drawboard/","category":"tool","image":"data:image/webp;base64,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"},{"title":"萬能工具箱","url":"https://unkoalatw.github.io/toolbox/","category":"tool","image":"data:image/webp;base64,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"},{"title":"影片播放器","url":"https://unkoalatw.github.io/viewmp4/","category":"tool","image":"data:image/webp;base64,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"},{"title":"計算機","url":"https://unkoalatw.github.io/calculator/","category":"tool","image":"data:image/webp;base64,UklGRpIHAABXRUJQVlA4IIYHAADQJACdASqMAIwAPt1mqU+opaOiKLRrgRAbiUIoAInwrJIN9nZv9H+3j8wH2ge7LuwHqp/sB08Xs/eSrqubM/8V4R1+neDHNya2w96/9V5rcFH4cxmbQi6ZLGxxJsUskrjPybglKP3vueJNeHFWSuAYlrta7yiFmRSRq0lWPoUEzKVY6nhtxjlDsQBPNuMDtuZ/rme5yxJOhs8fhv9B7/uJ1RhkMnAe4nva+gW11f10n+nb4/Z+o9F3850N0lmC7Al3twcbqi9UuUoXeiR9j+p5EZjReEUCwod9qxqOMvUAwSIi/dOG1uP265Xlf67XHZjTdibl+8f9ZoiogKIJFuY0Ys/R3rFvUxlcQR0FSvSARhaIQdkC/8oOn/6Be8Bc94b5cF0k+gAj0b5ocxaIuAAA/vWeQNANmeAr3M2FiQeG75gdJwnzsdoJKCPi5YkdkOLGIDSVNRDGu68OcxLYr7onNkIa6s51UsM+/DUkvRFzorE02/1OgYcy0a0mUvgy8XPqG4x/T7es1tzeVckWVPLUxgRCjJTPMCFjg5qiiRVBp5g5kXcJrwMAfb8h8jreUSlF0ox4H4eyxMbOLzECxzduuO2NW5McgdIbmmo5V1DbrYzJS7oI2YraKzPuB4grXzP6HxvyybTPS2ucNJKiRiCS6r9oCN9WiQQyWf0jwe2l/1G09Nu0N2dt9+286G/n4U7YhVlBTYet5udu0N8E4AeUvYZtMBl0uZIPX3hSI8jHecJ7UYCgYa4/tnb9Mn5dpGW8+gVS3ejlGsCXP+sowJ3Ih9eiUK32/yHS9t6dUXwlXtl8oAWvf5Ztgg3N6b6ae9e99q7HDiQ0btZUfMKj9h6dTu0321TG0XwjTPX/JYHS4U6Fi2tilcimcj10sUh7qGKwAXeNq9bx2zi+qn8673bgwLAxDrAUVRztM27HwF9AxGBsbUcGZlSAQkpCrElZPEpXWxGQooosG+k1mby3suk797ILarvVAQ2+PIZgywX/A3zmdhCSrpEQk2sBcV89PK7kcjs3oPDSvl7wiIwHmqiEloaAJsweOXIQzr62RNcZf55+1alxQfnkcz0O4e2ROvq374osyMLhRlXG1BWgQiS1jHYSGyjcQgBpHSxkIDjMBtciL5zJTYhGcOPVCqWec/QoPRUvjJ4Yoyl6yM/vb2JVF7tIjkip1BU334JpR9bl/I3vS5C4jNIZ3UD9B21OWQ7EaDEybVbMIAsgpuzwbM2bWBKNRfH2Rn7+VvKLCLK0KKjpJ6BPqBkkN8VlghN0Fm9u5Qnh4BJ1E13sQgFqXtvyc5EYs65PJfIClkBctn+uFVnlzQb707XBOhourhr2jUne5rkmK2dANy9ViaOyVE79PVHfpJvxsus2y0UsahNizkfNHKmh9y773Sv7xBwrrU9xlwxnBSsBHyGOKbQA13CFE0UuwHNZ5aZQB84kPE8bDJrP0fa2Md7GwzRZXM3ZqUPx4+X0UxUdB25gqKkjWHwVpL6+384fzGoNHFaEfVrXF1OI8AnjZc58fsVqoINqS9KPEj6nX+6snsaUO/BcbNtSvaHISUtaCGbAXjpq+b4u1esP64Rh/9rzTI/K/X06B5cUhUywO1XEhe3w4FvxMzrh/TnjnlralnQGaNsu6pj1WVDnLCB9cFPMpu5ryZcW7rQ2xPrRQxBTvBtCTG62eU0WWzbN8yolvxp6Xl6pXsXxTXsYCkh6RDqttXQnlNjEEKEGEazVEG/SCHnegLHN91TGSEWAC6ATMwnhBtLJ+cCDaJCF2Ad1bf/e5kWmWHzBPpktjNu+2gr7lwsvz3HVYk4I5p+Q02vKFV7rkLTB6FwmluweweoILh3BnPNJQGXJyYww/HXPssEQS05KewUEbzctJppqt19Lck6NK9w+ic03SdYPy9M92avCbS36B1MLGsCybUF8z1DpSv9I+CpVWNWVeK5rXTJXqjDAUWsNcrHVTaGVrlgVq8EWQY8WD9bEFwnJ9smukwAT8czP4K0XSjqJfBzYu9gV/3PIJ749nl2lCOrhK1Y5LiQ0dy2uC4+782kIRsi4LfpErfgFVEL/movXezdDqf1b5SlUt8K3vbHj1OgH3A/iPgmey6ZD3XYvuxj1ks20MEiWPl/HHzlt+azM1kx5hHGGxDKiVJjVXsVWjKqNZMsqbi8mMfGAqDEcFZHAJT7AAdL1g5trnRg/9a2BHn6qI7wmrW3X+mOzDwdms/pzEqEqfO8qRiG9AV9OB803PN1KF41KPjKL/ebW5QZipUUR65ekK+MuHi4DNID8eBB3BQJRYA8KQ2q2HnvuE/GpyfXuw/HOsnil9J+L2YMw28wjXs0XRRiS6F55IGhRYM4IFWFyqZMz1flIZMD3MOCgOwAafoqHAfUWk1eVSMjcYUHzpqj/GzLH1v2WAT+ELjx5sKO+iydFmdpR0s5xCkwYgijLx6jzPuOUa2kiWlQj22ax8LaAeWv5v/8WZ0TD8eh96RUg14X87t8xPP3pmcoeHqf9aLvMeIiFoNdtj2GKwSYlkP9wDk4GiNLgEGbIjhkiEBtuzo90SwgqlzFpA/0AMigAAAA="},{"title":"科普小站","url":"https://unkoalatw.github.io/scienceweb","category":"tool","image":"data:image/webp;base64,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"},{"title":"魔術方塊","url":"https://unkoalatw.github.io/MagicCube/","category":"game","image":"data:image/webp;base64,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"},{"title":"五子棋","url":"https://unkoalatw.github.io/Gomoku/","category":"game","image":""},{"title":"備忘錄","url":"https://unkoalatw.github.io/notepad/","category":"tool","image":"data:image/webp;base64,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"},{"title":"開發者工具箱","url":"https://unkoalatw.github.io/ToolBoxApp","category":"tool","image":"data:image/webp;base64,UklGRpIBAABXRUJQVlA4IIYBAADQDgCdASp/AIwAPt1sqU6opqOiLBxoWRAbiU3bq7hsGW5/7e62/gDjgC7VxrpGe1JBOyJ0b+myoeGyG38ofW3EZGBiP2C2lz4U6hRMK64S/bPf267p0v5DZ8G2THtFk685u4t+EaXJvXRgoBAWgvyWI7YdE3dO1F9ogRft1p0QAP7vd3wm7Dsmlni6uflNpuNJgxHlBtpt2ZUe2e/jBuP+TimSJPimvTCulU5FLLw/He28+Ws4K1nup3S2YhZ5Z5ewZaol+l4UmBHzZfY0ZQck92kMGxtacMUG3oj3mgeDAxK5av8437rqTXDrkgC6QA0uTE6lWdj4C9p65B1RZbujo72yOoTjkL1Oh7aDm0yDPWsdBCdbicEKIZRr/JYQE+EqpOicBy90THhAHMsHAu8c0MWG+ZphJDbHNo4wrPQ7tIo91tp9xHuFqcwZ5+21QnAO7GRMEZHEaGDGnFpmgEBZHMKgKi6ISpzA8jZF9HiTaK+ktRc+9Cd3bXgAIpI6kYAUgRZDAAA="}];
 
-    function updateLoader(percent) {
-      document.getElementById('loader-progress').style.width = percent + '%';
-    }
+      const state = {
+        filter: "all",
+        query: "",
+      };
 
-    window.onload = function() {
-      updateLoader(50); 
-      initScrollProgress();
-      initDock();       
-      initContextMenu(); 
-      initTerminal();
-      if (!isMobile) initMagneticButtons(); 
-      if (!isMobile) initSpotlightCards();  
-      initClickRipple();
-      initResizableChat();
-      initChatCookieNotice();
+      const grid = document.getElementById("links-grid");
+      const countTag = document.getElementById("links-count");
+      const searchInput = document.getElementById("search-input");
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const toast = document.getElementById("toast");
+      const progressBar = document.getElementById("scroll-progress");
+      const terminal = document.getElementById("terminal-overlay");
+      const terminalForm = document.getElementById("terminal-form");
+      const terminalInput = document.getElementById("terminal-input");
+      const terminalOutput = document.getElementById("terminal-output");
 
-      let sessionId = localStorage.getItem('chat_session_id');
-      if (!sessionId) {
-        sessionId = 'sess_' + Math.random().toString(36).substr(2, 9);
-        localStorage.setItem('chat_session_id', sessionId);
+      document.getElementById("year").textContent = String(new Date().getFullYear());
+
+      let toastTimer = 0;
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 2200);
       }
-      window.sessionId = sessionId;
-      fetchChatHistory();
-      setInterval(fetchChatHistory, 10000);
 
-      fetchData().then(() => {
-        updateLoader(100);
-        setTimeout(() => {
-          const preloader = document.getElementById('preloader');
-          preloader.style.opacity = '0';
-          preloader.style.visibility = 'hidden';
-        }, 800); 
-      });
-    };
+      function createSvg(pathMarkup, className = "") {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "1.9");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("aria-hidden", "true");
+        if (className) svg.setAttribute("class", className);
+        svg.innerHTML = pathMarkup;
+        return svg;
+      }
 
-    async function fetchData() {
-      try {
-        const response = await fetch(`${API_URL}?type=api`);
-        const result = await response.json();
-        if (result.status === 'success') {
-          renderSettings(result.settings);
-          renderLinks(result.data);
-        } else {
-          document.getElementById('site-title').textContent = "Error";
+      const ARROW_PATH = '<path d="M7 17 17 7M7 7h10v10"/>';
+      const FALLBACK_PATHS = {
+        game: '<rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/>',
+        tool: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+        social: '<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>',
+      };
+
+      function renderLinks() {
+        const q = state.query.trim().toLowerCase();
+        const filtered = LINKS.filter((item) => {
+          const matchCat = state.filter === "all" || item.category === state.filter;
+          const matchQuery = !q || item.title.toLowerCase().includes(q);
+          return matchCat && matchQuery;
+        });
+
+        countTag.textContent = String(filtered.length);
+
+        if (filtered.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "找不到符合條件的作品或連結，試著清除搜尋字或切換分類。";
+          grid.replaceChildren(empty);
+          return;
         }
-      } catch (error) {
-        document.getElementById('site-title').textContent = "Offline";
+
+        const nodes = filtered.map((item) => {
+          const card = document.createElement("a");
+          card.className = "link-card physics-body";
+          card.href = item.url;
+          card.target = "_blank";
+          card.rel = "noopener noreferrer";
+
+          const thumb = document.createElement("div");
+          thumb.className = "link-thumb";
+          if (item.image) {
+            const img = document.createElement("img");
+            img.src = item.image;
+            img.alt = "";
+            img.width = 44;
+            img.height = 44;
+            img.loading = "lazy";
+            img.decoding = "async";
+            thumb.appendChild(img);
+          } else {
+            thumb.appendChild(createSvg(FALLBACK_PATHS[item.category] || FALLBACK_PATHS.tool, "thumb-fallback"));
+          }
+
+          const meta = document.createElement("div");
+          meta.className = "link-meta";
+
+          const title = document.createElement("span");
+          title.className = "link-title";
+          title.textContent = item.title;
+
+          const cat = document.createElement("span");
+          cat.className = "link-cat";
+          cat.textContent = CATEGORY_LABELS[item.category] || "連結";
+
+          meta.append(title, cat);
+          card.append(thumb, meta, createSvg(ARROW_PATH, "link-arrow"));
+          return card;
+        });
+
+        grid.replaceChildren(...nodes);
       }
-    }
 
-    function renderSettings(s) {
-      if(!s) return;
-      document.title = s.site_title || 'Portfolio';
-      document.getElementById('site-title').textContent = s.site_title || 'User';
-      document.getElementById('footer-name').textContent = s.site_title || 'Me';
-      document.getElementById('bio-text').textContent = s.bio_text || '';
-      
-      // Avatar 套用 CDN 邏輯
-      const avatarImg = document.getElementById('avatar-img');
-      if(s.avatar_url) {
-        avatarImg.src = toCDN(s.avatar_url);
-      } else {
-        avatarImg.src = toCDN('unkoala.jpg'); // 預設頭像
-      }
-
-      if (s.site_subtitle) typingWords = s.site_subtitle.split(',').map(w => w.trim());
-      startTypewriter();
-      
-      const social = document.getElementById('social-links');
-      let html = '';
-      const btnClass = "magnetic-btn w-12 h-12 rounded-full glass-card flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-hover text-xl";
-      
-      const links = [
-        {k:'github_username', u:`https://github.com/${s.github_username}`, i:'fab fa-github', t:'GitHub'},
-        {k:'instagram_url', u:s.instagram_url, i:'fab fa-instagram', t:'Instagram'},
-        {k:'twitter_url', u:s.twitter_url, i:'fab fa-twitter', t:'Twitter'},
-        {k:'linkedin_url', u:s.linkedin_url, i:'fab fa-linkedin', t:'LinkedIn'},
-        {k:'facebook_url', u:s.facebook_url, i:'fab fa-facebook', t:'Facebook'},
-        {k:'youtube_url', u:s.youtube_url, i:'fab fa-youtube', t:'YouTube'},
-        {k:'email_address', u:`mailto:${s.email_address}`, i:'fas fa-envelope', t:'Email'},
-        {k:'website_url', u:s.website_url, i:'fas fa-globe', t:'Website'}
-      ];
-      
-      links.forEach(link => {
-         if(s[link.k]) html += `<a href="${link.u}" target="_blank" class="${btnClass}" title="${link.t}"><i class="${link.i}"></i></a>`;
+      // 分類篩選
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.filter = btn.dataset.filter || "all";
+          filterButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          renderLinks();
+        });
       });
-      social.innerHTML = html;
-      if(!isMobile) initMagneticButtons(); 
-    }
 
-    function renderLinks(data) {
-      const container = document.getElementById('links-container');
-      container.innerHTML = '';
-      if (!data || data.length === 0) { container.innerHTML = '<div class="col-span-full text-center text-slate-500">No content available</div>'; return; }
-      
-      data.forEach((item, idx) => {
-        // 項目圖片套用 CDN 邏輯
-        const imgUrl = toCDN(item.imageUrl || 'https://placehold.co/600x400/1e293b/FFF?text=Image');
-        const html = `
-          <div onclick='openCard(${JSON.stringify(item)})' 
-             class="glass-card spotlight-card group relative flex flex-col md:flex-row rounded-xl overflow-hidden cursor-pointer physics-body hover:scale-[1.01] transition-transform duration-300">
-            <div class="h-48 md:h-auto md:w-1/4 relative overflow-hidden shrink-0 border-b md:border-b-0 md:border-r border-slate-700/50">
-               <img src="${imgUrl}" 
-                    class="w-full h-full object-cover transition duration-700 group-hover:scale-105 pointer-events-none">
-               <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] to-transparent opacity-60 pointer-events-none"></div>
-            </div>
-            <div class="flex-1 p-6 flex flex-col justify-center relative z-10">
-              <div class="flex justify-between items-start mb-2">
-                <h3 class="text-xl font-bold text-white group-hover:text-indigo-300 transition">${item.title}</h3>
-                <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-indigo-500 group-hover:text-white transition duration-300 shrink-0 ml-4">
-                  <i class="fas fa-arrow-up-right text-xs transform group-hover:rotate-45 transition"></i>
-                </div>
-              </div>
-              <p class="text-slate-400 text-sm leading-relaxed whitespace-pre-line line-clamp-2 md:line-clamp-3">${item.description || ''}</p>
-            </div>
-          </div>
-        `;
-        container.insertAdjacentHTML('beforeend', html);
+      // 即時搜尋
+      searchInput.addEventListener("input", (event) => {
+        state.query = event.target.value;
+        renderLinks();
       });
-      if(!isMobile) initSpotlightCards();
-    }
 
-    function openCard(item) {
-      const overlay = document.getElementById('card-overlay');
-      const content = document.getElementById('expanded-content');
-      // 內頁圖片也套用 CDN 邏輯
-      const imgUrl = toCDN(item.imageUrl || 'https://placehold.co/800');
-      
-      content.innerHTML = `
-        <div class="close-btn" onclick="closeCard()"><i class="fas fa-times"></i></div>
-        <div class="h-64 md:h-96 relative">
-           <img src="${imgUrl}" class="w-full h-full object-cover">
-           <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] to-transparent"></div>
-           <div class="absolute bottom-0 left-0 p-8">
-              <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">${item.title}</h2>
-              <a href="${item.url}" target="_blank" class="inline-flex items-center gap-2 px-6 py-2 bg-emerald-500 text-white rounded-full font-bold hover:bg-emerald-400 transition shadow-lg shadow-emerald-500/30">
-                Visit Project <i class="fas fa-external-link-alt"></i>
-              </a>
-           </div>
-        </div>
-        <div class="p-8 md:p-12 prose prose-invert max-w-none">
-           <p class="text-slate-300 text-lg leading-relaxed whitespace-pre-line">${item.description || 'No description.'}</p>
-        </div>
-      `;
-      overlay.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    }
-
-    // --- 剩下的 UI 邏輯保持不變 ---
-    function closeCard() { document.getElementById('card-overlay').classList.remove('active'); document.body.style.overflow = ''; }
-    function toggleChat() {
-      const win = document.getElementById('chat-window');
-      win.classList.toggle('open');
-      if(win.classList.contains('open')) { document.getElementById('dock-chat-badge').classList.add('hidden'); scrollToBottom(); fetchChatHistory(); }
-    }
-    async function sendMessage() {
-      const input = document.getElementById('chat-input'); const msg = input.value.trim();
-      if (!msg) return; appendMessage('User', msg); input.value = ''; scrollToBottom();
-      try { await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'sendMessage', payload: { sessionId: window.sessionId, message: msg } }) }); } catch (e) {}
-    }
-    async function fetchChatHistory() {
-      try {
-        const res = await fetch(`${API_URL}?type=api`, { method: 'POST', body: JSON.stringify({ action: 'getChatHistory', payload: { sessionId: window.sessionId } }) });
-        const result = await res.json();
-        if (result.status === 'success') {
-          const container = document.getElementById('chat-messages');
-          let html = '<div class="text-center text-xs text-slate-500 my-4">Start a conversation</div>';
-          result.data.forEach(m => { const cls = m.sender === 'User' ? 'msg-user' : 'msg-admin'; html += `<div class="msg-bubble ${cls}">${m.message}</div>`; });
-          container.innerHTML = html; scrollToBottom();
+      // 一鍵複製 UID
+      document.getElementById("copy-uid-btn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText("0427913392");
+          showToast("已複製蛋仔派對 UID：0427913392");
+        } catch {
+          showToast("UID：0427913392");
         }
-      } catch(e) {}
-    }
-    function appendMessage(sender, text) {
-      const container = document.getElementById('chat-messages'); const div = document.createElement('div');
-      div.className = `msg-bubble ${sender === 'User' ? 'msg-user' : 'msg-admin'}`; div.textContent = text; container.appendChild(div);
-    }
-    function scrollToBottom() { const div = document.getElementById('chat-messages'); div.scrollTop = div.scrollHeight; }
-    function initResizableChat() {
-      const chatWindow = document.getElementById('chat-window');
-      const handle = document.getElementById('chat-resize-handle');
-      let isResizing = false, startX, startY, startWidth, startHeight;
-      handle.addEventListener('mousedown', (e) => {
-        isResizing = true; startX = e.clientX; startY = e.clientY;
-        startWidth = parseInt(getComputedStyle(chatWindow).width, 10);
-        startHeight = parseInt(getComputedStyle(chatWindow).height, 10);
-        document.body.style.cursor = 'nwse-resize'; e.preventDefault();
       });
-      document.addEventListener('mousemove', (e) => {
-        if (!isResizing) return;
-        const width = startWidth + (startX - e.clientX);
-        const height = startHeight + (startY - e.clientY);
-        if (width > 300 && width < 600) chatWindow.style.width = `${width}px`;
-        if (height > 400 && height < 800) chatWindow.style.height = `${height}px`;
-      });
-      document.addEventListener('mouseup', () => { isResizing = false; document.body.style.cursor = ''; });
-    }
-    function initChatCookieNotice() {
-      if (localStorage.getItem('chat_cookie_accepted') === 'true') return;
-      const noticeArea = document.getElementById('chat-notice-area');
-      const alert = document.createElement('div');
-      alert.className = 'cookie-alert';
-      alert.innerHTML = `<i class="fas fa-info-circle"></i><div class="flex-1">為保存對話紀錄，本站使用 Cookies。<br><span class="text-[9px] opacity-70">清理快取將遺失對話。</span></div><button onclick="acceptChatCookie(this)" class="text-slate-400 hover:text-white"><i class="fas fa-times"></i></button>`;
-      noticeArea.appendChild(alert);
-    }
-    function acceptChatCookie(btn) { localStorage.setItem('chat_cookie_accepted', 'true'); btn.parentElement.remove(); }
-    
-    // 物理引擎與特效
-    let engine, runner, gravityTimeout, isGravityActive = false;
-    function initGravity() {
-      if (isGravityActive) return; isGravityActive = true;
-      const btn = document.createElement('button'); btn.id = 'exit-gravity-btn'; btn.className = 'fixed top-6 right-6 z-[10002] bg-red-600/90 hover:bg-red-500 text-white px-6 py-2 rounded-full font-mono font-bold shadow-[0_0_20px_rgba(220,38,38,0.5)] transition-all transform hover:scale-105 flex items-center gap-2 backdrop-blur-md';
-      btn.innerHTML = '<i class="fas fa-power-off"></i> ABORT PHYSICS'; btn.onclick = stopGravity; document.body.appendChild(btn);
-      gravityTimeout = setTimeout(stopGravity, 30000);
-      const Engine = Matter.Engine, World = Matter.World, Bodies = Matter.Bodies, Mouse = Matter.Mouse, MouseConstraint = Matter.MouseConstraint;
-      engine = Engine.create();
-      const elements = document.querySelectorAll('.physics-body'); const bodies = [];
-      elements.forEach(el => {
-        const rect = el.getBoundingClientRect(); el.dataset.origStyle = el.getAttribute('style') || ''; 
-        const body = Bodies.rectangle(rect.left + rect.width / 2, rect.top + rect.height / 2, rect.width, rect.height, { restitution: 0.8, friction: 0.5 });
-        body.domElement = el; bodies.push(body);
-        el.style.position = 'fixed'; el.style.width = rect.width + 'px'; el.style.height = rect.height + 'px'; el.style.zIndex = '9999'; el.style.left = '0'; el.style.top = '0'; el.style.transform = `translate(${rect.left}px, ${rect.top}px)`;
-      });
-      const wallOptions = { isStatic: true, render: { visible: false } };
-      let ground = Bodies.rectangle(window.innerWidth / 2, window.innerHeight + 50, window.innerWidth, 100, wallOptions);
-      let wallL = Bodies.rectangle(-50, window.innerHeight / 2, 100, window.innerHeight, wallOptions);
-      let wallR = Bodies.rectangle(window.innerWidth + 50, window.innerHeight / 2, 100, window.innerHeight, wallOptions);
-      let ceiling = Bodies.rectangle(window.innerWidth / 2, -500, window.innerWidth, 100, wallOptions);
-      World.add(engine.world, [ground, wallL, wallR, ceiling, ...bodies]);
-      runner = Matter.Runner.create(); Matter.Runner.run(runner, engine);
-      function update() {
-        if (!isGravityActive) return;
-        bodies.forEach(b => { const el = b.domElement; if(el) { const x = b.position.x - el.offsetWidth / 2; const y = b.position.y - el.offsetHeight / 2; el.style.transform = `translate(${x}px, ${y}px) rotate(${b.angle}rad)`; } });
-        requestAnimationFrame(update);
+
+      // 捲動進度條
+      window.addEventListener("scroll", () => {
+        const maxScroll = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = maxScroll > 0 ? Math.min(100, (window.scrollY / maxScroll) * 100) : 0;
+        progressBar.style.inlineSize = `${pct}%`;
+      }, { passive: true });
+
+      // Dock 導覽按鈕
+      document.getElementById("dock-home").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+      document.getElementById("dock-works").addEventListener("click", () => document.getElementById("works").scrollIntoView({ behavior: "smooth" }));
+      document.getElementById("dock-skills").addEventListener("click", () => document.getElementById("skills").scrollIntoView({ behavior: "smooth" }));
+      document.getElementById("dock-terminal").addEventListener("click", toggleTerminal);
+      // 秘密終端機 (安全 DOM 輸出 + IME-safe Enter)
+      function toggleTerminal() {
+        const isOpen = terminal.classList.toggle("open");
+        terminal.setAttribute("aria-hidden", String(!isOpen));
+        if (isOpen) terminalInput.focus();
       }
-      requestAnimationFrame(update);
-      const mouseConstraint = MouseConstraint.create(engine, { element: document.body, mouse: Mouse.create(document.body) });
-      World.add(engine.world, mouseConstraint);
-    }
-    function stopGravity() {
-        if (!isGravityActive) return; isGravityActive = false; clearTimeout(gravityTimeout);
-        const btn = document.getElementById('exit-gravity-btn'); if (btn) btn.remove();
-        if (runner) Matter.Runner.stop(runner); if (engine) Matter.Engine.clear(engine);
-        document.querySelectorAll('.physics-body').forEach(el => { el.style = el.dataset.origStyle || ''; el.style.transform = ''; });
-    }
-    function initClickRipple() {
-      window.addEventListener('click', (e) => { const r = document.createElement('div'); r.className = 'ripple'; r.style.left=`${e.clientX}px`; r.style.top=`${e.clientY}px`; document.body.appendChild(r); for(let i=0; i<6; i++) createParticle(e.clientX, e.clientY); setTimeout(() => r.remove(), 600); });
-    }
-    function createParticle(x, y) {
-      const p = document.createElement('div'); p.style.cssText = `position:absolute; width:4px; height:4px; background:#10b981; border-radius:50%; pointer-events:none; z-index:9998; left:${x}px; top:${y}px;`; document.body.appendChild(p);
-      const dx = (Math.random() - 0.5) * 100; const dy = (Math.random() - 0.5) * 100;
-      p.animate([{ transform: 'translate(0,0)', opacity: 1 }, { transform: `translate(${dx}px, ${dy}px)`, opacity: 0 }], { duration: 600 }).onfinish = () => p.remove();
-    }
-    function initMagneticButtons() {
-      document.querySelectorAll('.magnetic-btn').forEach(btn => { btn.addEventListener('mousemove', (e) => { const r = btn.getBoundingClientRect(); const x = e.clientX - r.left - r.width/2; const y = e.clientY - r.top - r.height/2; btn.style.transform = `translate(${x*0.3}px, ${y*0.3}px)`; }); btn.addEventListener('mouseleave', () => btn.style.transform = 'translate(0,0)'); });
-    }
-    function initSpotlightCards() {
-      const cards = document.getElementsByClassName('spotlight-card'); document.getElementById('links-container').onmousemove = e => { for (const c of cards) { const r = c.getBoundingClientRect(); c.style.setProperty('--mouse-x', `${e.clientX - r.left}px`); c.style.setProperty('--mouse-y', `${e.clientY - r.top}px`); } };
-    }
-    function initDock() { const b = document.getElementById('dock-sound-btn'); b.addEventListener('click', toggleSound); }
-    function initContextMenu() { const m = document.getElementById('context-menu'); document.addEventListener('contextmenu', (e) => { if (e.shiftKey) { m.style.display = 'none'; return; } e.preventDefault(); const x = e.clientX, y = e.clientY; m.style.left = `${x}px`; m.style.top = `${y}px`; m.style.display = 'block'; }); document.addEventListener('click', () => m.style.display = 'none'); }
-    function toggleSound() { if (!audioCtx) audioCtx = new AudioContext(); if (audioCtx.state === 'suspended') audioCtx.resume(); isMuted = !isMuted; const icons = document.querySelectorAll('.fa-volume-mute, .fa-volume-up'); icons.forEach(icon => { icon.className = isMuted ? 'fas fa-volume-mute' : 'fas fa-volume-up text-emerald-400'; }); }
-    function toggleTerminal() { const o = document.getElementById('terminal-overlay'), i = document.getElementById('terminal-input'); if(o.classList.contains('-translate-y-full')) { o.classList.remove('-translate-y-full'); i.focus(); } else { o.classList.add('-translate-y-full'); } }
-    function initTerminal() { const o=document.getElementById('terminal-overlay'), i=document.getElementById('terminal-input'), out=document.getElementById('terminal-output'); document.addEventListener('keydown', e => { if(e.key === '/' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); toggleTerminal(); } }); i.addEventListener('keydown', e => { if(e.key==='Enter') { const c=i.value; i.value=''; printLog(`user@port:~$ ${c}`); process(c.trim().toLowerCase()); } }); function printLog(h) { const d=document.createElement('div'); d.innerHTML=h; out.appendChild(d); out.scrollTop=out.scrollHeight; } function process(c) { let r=''; switch(c) { case 'help': r='Commands: ls, cat, gravity, matrix, exit'; break; case 'ls': r='gravity_module.exe  secrets.txt'; break; case 'gravity': r='Activating Zero-G Physics Engine...'; setTimeout(initGravity, 1000); break; case 'exit': toggleTerminal(); break; default: r=`Unknown: ${c}`; } printLog(r); } }
-    function startTypewriter() { const el=document.getElementById('typewriter'); let w=0, c=0, d=false; function type() { if(!typingWords.length) return; const txt = typingWords[w]; el.textContent = txt.substring(0, d?c-1:c+1); d?c--:c++; let s = d?30:80; if(!d && c===txt.length) { d=true; s=2500; } else if(d && c===0) { d=false; w=(w+1)%typingWords.length; s=500; } setTimeout(type, s); } type(); }
-    function initScrollProgress() { const bar=document.getElementById('scroll-progress'); window.addEventListener('scroll', () => { const s = document.documentElement.scrollTop || document.body.scrollTop; const h = document.documentElement.scrollHeight - document.documentElement.clientHeight; bar.style.width = `${(s/h)*100}%`; }); }
+
+      function printLine(text) {
+        const line = document.createElement("div");
+        line.textContent = text;
+        terminalOutput.appendChild(line);
+        terminalOutput.scrollTop = terminalOutput.scrollHeight;
+      }
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "/" && (event.ctrlKey || event.metaKey)) {
+          event.preventDefault();
+          toggleTerminal();
+        }
+      });
+
+      terminalInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          if (event.isComposing || event.keyCode === 229) return;
+          terminalForm.requestSubmit();
+        }
+      });
+
+      terminalForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const cmd = terminalInput.value.trim();
+        terminalInput.value = "";
+        if (!cmd) return;
+        printLine(`visitor@home:~$ ${cmd}`);
+        switch (cmd.toLowerCase()) {
+          case "help":
+            printLine("可用指令：help, ls, gravity, clear, exit");
+            break;
+          case "ls":
+            printLine("works.json  uid.txt  gravity_mode");
+            break;
+          case "clear":
+            terminalOutput.replaceChildren();
+            break;
+          case "gravity":
+            printLine("載入物理引擎...");
+            startGravity();
+            break;
+          case "exit":
+            toggleTerminal();
+            break;
+          default:
+            printLine(`找不到指令：${cmd}`);
+        }
+      });
+
+      // 物理引擎彩蛋（僅在觸發時才動態載入，含 SRI 驗證）
+      let physicsState = { active: false, engine: null, runner: null, timer: 0 };
+
+      function loadMatter() {
+        if (window.Matter) return Promise.resolve(window.Matter);
+        return new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = "https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js";
+          script.integrity = "sha384-OqQP3UcU7efkEYDRjGmQou2uEvzGFGRtwdYXTjnupeB9cWogSgQ4BOhyklFBYbBR";
+          script.crossOrigin = "anonymous";
+          script.referrerPolicy = "no-referrer";
+          script.onload = () => resolve(window.Matter);
+          script.onerror = () => reject(new Error("Matter.js load failed"));
+          document.head.appendChild(script);
+        });
+      }
+
+      async function startGravity() {
+        if (physicsState.active) return;
+        try {
+          const Matter = await loadMatter();
+          physicsState.active = true;
+          const abortBtn = document.createElement("button");
+          abortBtn.type = "button";
+          abortBtn.id = "abort-physics-btn";
+          abortBtn.className = "abort-physics-btn";
+          abortBtn.textContent = "恢復版面";
+          abortBtn.addEventListener("click", stopGravity);
+          document.body.appendChild(abortBtn);
+
+          const engine = Matter.Engine.create();
+          const targets = Array.from(document.querySelectorAll(".physics-body")).slice(0, 24);
+          const bodies = targets.map((el) => {
+            const rect = el.getBoundingClientRect();
+            el.dataset.origStyle = el.getAttribute("style") || "";
+            const body = Matter.Bodies.rectangle(
+              rect.left + rect.width / 2,
+              rect.top + rect.height / 2,
+              rect.width,
+              rect.height,
+              { restitution: 0.72, friction: 0.45 }
+            );
+            el.style.position = "fixed";
+            el.style.width = `${rect.width}px`;
+            el.style.height = `${rect.height}px`;
+            el.style.left = "0";
+            el.style.top = "0";
+            el.style.zIndex = "50";
+            return { el, body };
+          });
+
+          const wallOpts = { isStatic: true };
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          Matter.World.add(engine.world, [
+            Matter.Bodies.rectangle(w / 2, h + 50, w, 100, wallOpts),
+            Matter.Bodies.rectangle(-50, h / 2, 100, h, wallOpts),
+            Matter.Bodies.rectangle(w + 50, h / 2, 100, h, wallOpts),
+            ...bodies.map((b) => b.body),
+          ]);
+
+          const runner = Matter.Runner.create();
+          Matter.Runner.run(runner, engine);
+          physicsState.engine = engine;
+          physicsState.runner = runner;
+          physicsState.timer = window.setTimeout(stopGravity, 20000);
+
+          const tick = () => {
+            if (!physicsState.active) return;
+            for (const { el, body } of bodies) {
+              const x = body.position.x - el.offsetWidth / 2;
+              const y = body.position.y - el.offsetHeight / 2;
+              el.style.transform = `translate(${x}px, ${y}px) rotate(${body.angle}rad)`;
+            }
+            requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        } catch {
+          printLine("物理引擎載入失敗。");
+        }
+      }
+
+      function stopGravity() {
+        if (!physicsState.active) return;
+        physicsState.active = false;
+        clearTimeout(physicsState.timer);
+        document.getElementById("abort-physics-btn")?.remove();
+        if (physicsState.runner && window.Matter) window.Matter.Runner.stop(physicsState.runner);
+        if (physicsState.engine && window.Matter) window.Matter.Engine.clear(physicsState.engine);
+        document.querySelectorAll(".physics-body").forEach((el) => {
+          el.setAttribute("style", el.dataset.origStyle || "");
+        });
+      }
+
+      renderLinks();
+    })();
   </script>
 </body>
 </html>
