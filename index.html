@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="description" content="尾熊 (unkoalatw) 的個人主頁 — 蛋仔派對玩家、創作者與網頁小工具作品集。">
+  <meta name="description" content="尾熊 (unkoalatw) 的個人主頁 — 創作者、遊戲與網頁小工具作品集。">
   <title>尾熊-指鹿版</title>
   <link rel="icon" type="image/webp" href="data:image/webp;base64,UklGRvACAABXRUJQVlA4IOQCAADwDgCdASpAAEAAPtFYpE0oJSMiKhmdEQAaCWMAy+eD2O3HK3PoN/ex3r7LXuTwSjiO4e3N4yjvF3kIQugI2ff4LwblsgedbMs2BIT94PeNm1rXqDVoxkTux4qEn3HWJF659u1XPV9VpwD8JWlXVIzW+VtLEv8VnloVBdhLkyH2gAD+/mDMSm994YSf5tZRt41WkxbuEx1Kg6m8y1TzYU38fOVY79lf0ivvCG9rSM4h9SvC7qd5kz0bkhk6Kv0j/SjFXUELW695/HYL7j6iQSVBNLb9Lxs98/FF58ZqveB6iTDcDLijjxYmk92DDnEtydrJ6dFNplrq855E6hEzO7mF7juhowsRPcmH/O73LtmYJ80MRpYqYPmEbKXeXzCbFqzxcPvc3rujuNuKzp5Z/y45Zbgx4a1sN7Ii2kg88oMrr4w1OrVX94qDx+iUNUwzmVxXMNmxW0p9av5IYzsVuPOcP99T74f0eq0aWp9hVDHTosgi2KFQsd9HWNLLDD60yCcX+7uYjfVg7GP2DEdYZ0cPHat9C6l4gKUz11X98RTz77X9dmYouPJLNBXsaUmwCA1VkhNqTv+sNXRRUXpMGuIytc3Lft7cmdrmeH9vGBwmHUJGVD+gZJvzz/tfVNZ9MbSh6Y8ysUqTBPhmdZtraqEvo+OnDYnXjVjONjrxU36PQjN4APtBuuEkDLw84cKchbybfP6jcWKU3g/+KrYuz4DVb5Pg1pW35NrZ2mZtUPN/NBh/IVw4nStvcH9iZ+kDfpEnsSbzzBQQievi/r5FHJLbEur1bfWgONNyCVj6qCyF9ZOl72LgSst8fTreuNrtS1OLipHV+6Hiy1y4sk28YT6541XM3USNS11+1JHPkHuSkVM8cVlkYg7wENHvo4OABAjCgm+z/1Wi5+cqqbbAZhoZwlqvbSw0o/IKd68wcazg8uUUE/Xuf4+y44lZWlWTjkdeY1Cal4rXH8OeHEzEvta5x8AAAA==">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,22 +20,6 @@
     <div class="ambient-orb ambient-orb-3"></div>
   </div>
 
-  <!-- 隱藏終端機 (Ctrl + /) -->
-  <section id="terminal-overlay" class="terminal-overlay" aria-label="秘密終端機" aria-hidden="true">
-    <div class="terminal-head">
-      <span>&gt;_ 終端機</span>
-      <span>按 Ctrl + / 關閉</span>
-    </div>
-    <div id="terminal-output" class="terminal-output" aria-live="polite">
-      <div>系統已就緒，輸入 help 查看可用指令。</div>
-    </div>
-    <form id="terminal-form" class="terminal-form">
-      <label for="terminal-input" class="visually-hidden">輸入終端機指令</label>
-      <span aria-hidden="true">visitor@home:~$</span>
-      <input id="terminal-input" type="text" placeholder="輸入指令..." autocomplete="off">
-    </form>
-  </section>
-
   <!-- 遊戲資料夾對話框 -->
   <dialog id="games-folder-dialog" class="folder-dialog" closedby="any" aria-labelledby="games-folder-title">
     <div class="folder-dialog-head">
@@ -46,13 +30,12 @@
       <div style="display:flex;align-items:center;gap:0.45rem;">
         <a class="icon-btn" href="https://unkoalatw.github.io/games/" target="_blank" rel="noopener noreferrer">前往遊戲天堂 ↗</a>
         <button type="button" class="icon-btn" id="close-games-folder" aria-label="關閉遊戲資料夾">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
       </div>
     </div>
     <div id="games-folder-grid" class="folder-dialog-grid"></div>
   </dialog>
-
 
   <!-- 工具資料夾對話框 -->
   <dialog id="tools-folder-dialog" class="folder-dialog tools-dialog" closedby="any" aria-labelledby="tools-folder-title">
@@ -72,82 +55,53 @@
   </dialog>
 
   <main class="page-shell">
-    <!-- 個人簡介區 -->
-    <header class="hero physics-body">
-      <div class="avatar-wrap">
-        <div class="avatar-frame">
-        <img src="data:image/webp;base64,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" alt="尾熊的頭像" width="136" height="136" fetchpriority="high" decoding="async">
-        </div>
-      </div>
-      <div class="hero-body">
-        <div class="hero-top">
-          <div>
-            <h1 id="site-title" class="site-title">尾熊</h1>
-            <p class="role-line"><span id="typewriter" class="typewriter-text">開發者</span></p>
+    <!-- 頂部雙欄 Bento：個人名片 + YouTube 最新影片海報卡 -->
+    <section class="top-bento" aria-label="個人名片與最新影片">
+      <header class="bento-card hero-bento tilt-surface">
+        <div class="avatar-wrap">
+          <div class="avatar-frame">
+            <img src="data:image/webp;base64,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" alt="尾熊的頭像" width="124" height="124" fetchpriority="high" decoding="async">
           </div>
-          <nav id="social-row" class="social-row" aria-label="社群連結">
-            <a class="icon-btn" href="https://github.com/unkoalatw" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.56 2.35 1.11 2.92.85.09-.66.35-1.11.63-1.37-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.49A10.21 10.21 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>
-              <span>GitHub</span>
-            </a>
-            <a class="icon-btn" href="https://www.youtube.com/channel/UCizOHn5MJ7LV0aNwTtreGsg" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.26 5 12 5 12 5s-6.26 0-7.82.42A2.5 2.5 0 0 0 2.42 7.2 26.2 26.2 0 0 0 2 12a26.2 26.2 0 0 0 .42 4.81 2.5 2.5 0 0 0 1.76 1.77C5.74 19 12 19 12 19s6.26 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77A26.2 26.2 0 0 0 22 12a26.2 26.2 0 0 0-.42-4.81ZM10 15V9l5.2 3L10 15Z"/></svg>
-              <span>YouTube</span>
-            </a>
-            <a class="icon-btn" href="mailto:artisiworld0815@gmail.com" aria-label="電子郵件">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              <span>信箱</span>
-            </a>
-          </nav>
         </div>
-
-        <p id="bio-text" class="bio-text">獨立的創作者 • 琴手（禽獸）
-_________________________________
-支援委託，以下定價：（任務難度）
-較簡單-免費
-有難度-看情況收
-較耗時-（+30）
-_________________________________
-不善於交際 • 人機發言
-但是我依舊孝忠於木馬。
-</p>
-
-        <div id="game-ids-row" class="hero-meta-row">
-          <button type="button" class="uid-chip" id="copy-uid-btn" title="點擊複製 UID">
-            <span class="uid-label">蛋仔派對 · 叛逆灬尾熊</span>
-            <span>UID 0427913392</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-          </button>
+        <div class="hero-body">
+          <div class="hero-top">
+            <div>
+              <h1 id="site-title" class="site-title">尾熊</h1>
+              <p class="role-line">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="typewriter" class="typewriter-text">開發者</span>
+              </p>
+            </div>
+            <nav id="social-row" class="social-row" aria-label="社群連結"></nav>
+          </div>
+          <div id="bio-text" class="bio-text"></div>
+          <div id="game-ids-row" class="hero-meta-row"></div>
         </div>
-      </div>
-    </header>
+      </header>
 
-    <!-- YouTube 最新影片自動更新卡片 -->
-    <section class="yt-latest-section" aria-label="YouTube 最新影片">
-      <a id="yt-latest-card" class="yt-card" href="https://www.youtube.com/watch?v=_DfEFA9DxP0" target="_blank" rel="noopener noreferrer">
+      <a id="yt-latest-card" class="bento-card yt-bento tilt-surface" href="https://www.youtube.com/watch?v=_DfEFA9DxP0" target="_blank" rel="noopener noreferrer" aria-label="YouTube 最新影片">
         <div class="yt-thumb">
-          <img id="yt-latest-thumb" src="https://i.ytimg.com/vi/_DfEFA9DxP0/mqdefault.jpg" alt="最新 YouTube 影片縮圖" width="320" height="180" loading="lazy" decoding="async">
+          <img id="yt-latest-thumb" src="https://i.ytimg.com/vi/_DfEFA9DxP0/mqdefault.jpg" alt="最新 YouTube 影片縮圖" width="320" height="180" decoding="async">
+          <span class="yt-live-badge"><i aria-hidden="true"></i>YouTube 最新影片</span>
           <div class="yt-play-badge" aria-hidden="true">
-            <span>
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-            </span>
+            <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
           </div>
         </div>
         <div class="yt-body">
-          <div class="yt-meta">
-            <span class="yt-pill">YouTube 最新影片</span>
-            <span id="yt-latest-date">2026/08/24</span>
-          </div>
+          <span id="yt-latest-date" class="yt-date">2026/08/24</span>
           <h2 id="yt-latest-title" class="yt-title">【尾熊】快閃蛋仔直播！</h2>
+          <div class="yt-footer">
+            <span>自動同步頻道更新</span>
+            <span class="yt-cta-pill">
+              立即觀看
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+          </div>
         </div>
-        <span class="yt-cta">
-          前往觀看
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
-        </span>
       </a>
     </section>
 
-    <!-- 緊湊型連結與作品目錄 -->
+    <!-- 作品與連結目錄 -->
     <section id="works" class="directory" aria-labelledby="works-heading">
       <div class="directory-header">
         <div class="section-heading">
@@ -170,21 +124,12 @@ _________________________________
         </div>
       </div>
 
+      <div id="portal-bento-grid" class="portal-bento-grid"></div>
       <div id="links-grid" class="links-grid"></div>
     </section>
 
     <!-- 常用技術 -->
-    <section id="skills" class="tech-strip" aria-label="常用技術">
-      <span class="tech-label">常用技術</span>
-      <span class="tech-tag">HTML</span>
-      <span class="tech-tag">CSS</span>
-      <span class="tech-tag">JavaScript</span>
-      <span class="tech-tag">React</span>
-      <span class="tech-tag">Vue</span>
-      <span class="tech-tag">Node.js</span>
-      <span class="tech-tag">Python</span>
-      <span class="tech-tag">Git</span>
-    </section>
+    <section id="skills" class="tech-strip" aria-label="常用技術"></section>
 
     <!-- 頁尾 -->
     <footer class="site-footer">
@@ -196,23 +141,6 @@ _________________________________
       </nav>
     </footer>
   </main>
-
-  <!-- 懸浮工具列 -->
-  <nav class="floating-dock" aria-label="快速導覽">
-    <button type="button" class="dock-item" aria-label="回到頂部" data-tooltip="頂部" id="dock-home">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
-    </button>
-    <button type="button" class="dock-item" aria-label="跳至作品區" data-tooltip="作品" id="dock-works">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
-    </button>
-    <button type="button" class="dock-item" aria-label="跳至常用技術" data-tooltip="技術" id="dock-skills">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
-    </button>
-    <div class="dock-divider" aria-hidden="true"></div>
-    <button type="button" class="dock-item" aria-label="開啟終端機" data-tooltip="終端機" id="dock-terminal">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6M12 19h8"/></svg>
-    </button>
-  </nav>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -233,24 +161,26 @@ _________________________________
         query: "",
       };
 
+      const GAMES = LINKS.filter((item) => item.category === "game");
+      const TOOLS = LINKS.filter((item) => item.category === "tool");
+
+      const portalGrid = document.getElementById("portal-bento-grid");
       const grid = document.getElementById("links-grid");
       const countTag = document.getElementById("links-count");
-      const folderDialog = document.getElementById("games-folder-dialog");
-      const folderGrid = document.getElementById("games-folder-grid");
-      const folderCount = document.getElementById("games-folder-count");
-      const closeFolderBtn = document.getElementById("close-games-folder");
-      const toolsFolderDialog = document.getElementById("tools-folder-dialog");
-      const toolsFolderGrid = document.getElementById("tools-folder-grid");
-      const toolsFolderCount = document.getElementById("tools-folder-count");
-      const closeToolsFolderBtn = document.getElementById("close-tools-folder");
       const searchInput = document.getElementById("search-input");
       const filterButtons = document.querySelectorAll(".filter-btn");
       const toast = document.getElementById("toast");
       const progressBar = document.getElementById("scroll-progress");
-      const terminal = document.getElementById("terminal-overlay");
-      const terminalForm = document.getElementById("terminal-form");
-      const terminalInput = document.getElementById("terminal-input");
-      const terminalOutput = document.getElementById("terminal-output");
+
+      const folderDialog = document.getElementById("games-folder-dialog");
+      const folderGrid = document.getElementById("games-folder-grid");
+      const folderCount = document.getElementById("games-folder-count");
+      const closeFolderBtn = document.getElementById("close-games-folder");
+
+      const toolsFolderDialog = document.getElementById("tools-folder-dialog");
+      const toolsFolderGrid = document.getElementById("tools-folder-grid");
+      const toolsFolderCount = document.getElementById("tools-folder-count");
+      const closeToolsFolderBtn = document.getElementById("close-tools-folder");
 
       document.getElementById("year").textContent = String(new Date().getFullYear());
 
@@ -282,14 +212,99 @@ _________________________________
         tool: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
         social: '<rect width="18" height="12" x="3" y="8" rx="3"/><path d="M12 4v4M8 14h.01M16 14h.01M9 17h6"/>',
       };
+      const SOCIAL_ICON_SVG = {
+        github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.56 2.35 1.11 2.92.85.09-.66.35-1.11.63-1.37-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.49A10.21 10.21 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>',
+        youtube: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.26 5 12 5 12 5s-6.26 0-7.82.42A2.5 2.5 0 0 0 2.42 7.2 26.2 26.2 0 0 0 2 12a26.2 26.2 0 0 0 .42 4.81 2.5 2.5 0 0 0 1.76 1.77C5.74 19 12 19 12 19s6.26 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77A26.2 26.2 0 0 0 22 12a26.2 26.2 0 0 0-.42-4.81ZM10 15V9l5.2 3L10 15Z"/></svg>',
+        email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+        discord: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="12" x="3" y="8" rx="3"/><path d="M12 4v4M8 14h.01M16 14h.01M9 17h6"/></svg>',
+        link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+      };
+      const COPY_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
 
-      const GAMES = LINKS.filter((item) => item.category === "game");
-      const TOOLS = LINKS.filter((item) => item.category === "tool");
-      const FOLDER_ICON_PATH = '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>';
+      function renderBioLines(container, text) {
+        const lines = String(text || "").split(/\r?\n/);
+        const nodes = [];
+        lines.forEach((raw) => {
+          const trimmed = raw.trim();
+          if (/^[_\-=—]{5,}$/.test(trimmed)) {
+            const hr = document.createElement("hr");
+            hr.className = "bio-rule";
+            nodes.push(hr);
+          } else if (trimmed.length > 0) {
+            const line = document.createElement("span");
+            line.textContent = raw;
+            nodes.push(line);
+          }
+        });
+        container.replaceChildren(...nodes);
+      }
+
+      function applySiteConfig() {
+        document.title = SITE_CONFIG.pageTitle || SITE_CONFIG.siteTitle || "尾熊";
+        document.getElementById("site-title").textContent = SITE_CONFIG.siteTitle || "尾熊";
+        renderBioLines(document.getElementById("bio-text"), SITE_CONFIG.bioText || "");
+        document.getElementById("works-heading").textContent = SITE_CONFIG.worksHeading || "作品與連結";
+        if (SITE_CONFIG.searchPlaceholder) searchInput.placeholder = SITE_CONFIG.searchPlaceholder;
+        document.getElementById("footer-name").textContent = SITE_CONFIG.footerName || SITE_CONFIG.siteTitle || "尾熊";
+
+        const gameIdsRow = document.getElementById("game-ids-row");
+        gameIdsRow.replaceChildren(...(SITE_CONFIG.gameIds || []).map((g) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "uid-chip";
+          btn.title = `點擊複製 ${g.game} UID`;
+          const lbl = document.createElement("span");
+          lbl.className = "uid-label";
+          lbl.textContent = g.nickname ? `${g.game} · ${g.nickname}` : g.game;
+          const code = document.createElement("span");
+          code.textContent = g.uid ? `UID ${g.uid}` : "";
+          btn.append(lbl, code);
+          btn.insertAdjacentHTML("beforeend", COPY_ICON_SVG);
+          btn.addEventListener("click", async () => {
+            const copyVal = g.uid || g.nickname || g.game;
+            try {
+              await navigator.clipboard.writeText(copyVal);
+              showToast(`已複製 ${g.game}：${copyVal}`);
+            } catch {
+              showToast(`${g.game}：${copyVal}`);
+            }
+          });
+          return btn;
+        }));
+
+        const socialRow = document.getElementById("social-row");
+        socialRow.replaceChildren(...(SITE_CONFIG.socials || []).map((s) => {
+          const a = document.createElement("a");
+          a.className = "icon-btn";
+          a.href = s.url;
+          if (!s.url.startsWith("mailto:")) {
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+          }
+          a.setAttribute("aria-label", s.label);
+          a.insertAdjacentHTML("beforeend", SOCIAL_ICON_SVG[s.icon] || SOCIAL_ICON_SVG.link);
+          const span = document.createElement("span");
+          span.textContent = s.label;
+          a.appendChild(span);
+          return a;
+        }));
+
+        const skillsEl = document.getElementById("skills");
+        const labelSpan = document.createElement("span");
+        labelSpan.className = "tech-label";
+        labelSpan.textContent = SITE_CONFIG.techLabel || "常用技術";
+        const tags = (SITE_CONFIG.techs || []).map((t) => {
+          const sp = document.createElement("span");
+          sp.className = "tech-tag";
+          sp.textContent = t;
+          return sp;
+        });
+        skillsEl.replaceChildren(labelSpan, ...tags);
+      }
 
       function buildLinkCard(item, idx) {
         const card = document.createElement("a");
-        card.className = "link-card physics-body";
+        card.className = "link-card";
         card.dataset.cat = item.category;
         card.style.setProperty("--i", String(Math.min(idx, 16)));
         card.href = item.url;
@@ -302,8 +317,8 @@ _________________________________
           const img = document.createElement("img");
           img.src = item.image;
           img.alt = "";
-          img.width = 44;
-          img.height = 44;
+          img.width = 42;
+          img.height = 42;
           img.loading = "lazy";
           img.decoding = "async";
           thumb.appendChild(img);
@@ -313,56 +328,55 @@ _________________________________
 
         const meta = document.createElement("div");
         meta.className = "link-meta";
-
         const title = document.createElement("span");
         title.className = "link-title";
         title.textContent = item.title;
-
         const cat = document.createElement("span");
         cat.className = "link-cat";
         cat.textContent = CATEGORY_LABELS[item.category] || "連結";
-
         meta.append(title, cat);
         card.append(thumb, meta, createSvg(ARROW_PATH, "link-arrow"));
         return card;
       }
 
-
-      function buildFolderCard({ label, countText, cat, items, dialogId, onOpen }, idx) {
+      function buildPortalCard({ kicker, title, sub, cat, items, dialogId, onOpen }) {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "link-card folder-card physics-body";
+        btn.className = "portal-card tilt-surface";
         btn.dataset.cat = cat;
-        btn.style.setProperty("--i", String(Math.min(idx, 16)));
         btn.setAttribute("aria-haspopup", "dialog");
         btn.setAttribute("aria-controls", dialogId);
 
-        const thumb = document.createElement("div");
-        thumb.className = "folder-thumb";
+        const copy = document.createElement("div");
+        copy.className = "portal-copy";
+        const k = document.createElement("span");
+        k.className = "portal-kicker";
+        k.textContent = kicker;
+        const h = document.createElement("span");
+        h.className = "portal-title";
+        h.textContent = title;
+        const s = document.createElement("span");
+        s.className = "portal-sub";
+        s.textContent = sub;
+        const cue = document.createElement("span");
+        cue.className = "portal-open-cue";
+        cue.textContent = "開啟資料夾 →";
+        copy.append(k, h, s, cue);
+
+        const mosaic = document.createElement("div");
+        mosaic.className = "portal-mosaic";
         items.filter((x) => x.image).slice(0, 4).forEach((x) => {
           const img = document.createElement("img");
           img.src = x.image;
           img.alt = "";
-          img.width = 18;
-          img.height = 18;
+          img.width = 36;
+          img.height = 36;
           img.loading = "lazy";
           img.decoding = "async";
-          thumb.appendChild(img);
+          mosaic.appendChild(img);
         });
 
-        const meta = document.createElement("div");
-        meta.className = "link-meta";
-
-        const title = document.createElement("span");
-        title.className = "link-title";
-        title.textContent = label;
-
-        const catEl = document.createElement("span");
-        catEl.className = "link-cat";
-        catEl.textContent = countText;
-
-        meta.append(title, catEl);
-        btn.append(thumb, meta, createSvg(FOLDER_ICON_PATH, "link-arrow"));
+        btn.append(copy, mosaic);
         btn.addEventListener("click", onOpen);
         return btn;
       }
@@ -403,36 +417,42 @@ _________________________________
       function renderLinks() {
         const q = state.query.trim().toLowerCase();
 
-        // 在「全部」且沒有搜尋字時，將所有遊戲收合為一個資料夾卡片
         if (state.filter === "all" && !q) {
-          const socialItems = LINKS.filter((item) => item.category === "social");
-
           countTag.textContent = String(LINKS.length);
-          const nodes = [];
-          socialItems.forEach((item) => nodes.push(buildLinkCard(item, nodes.length)));
+          const portals = [];
           if (GAMES.length > 0) {
-            nodes.push(buildFolderCard({
-              label: "遊戲",
-              countText: `${GAMES.length} 款遊戲`,
+            portals.push(buildPortalCard({
+              kicker: `GAME ARCADE · ${GAMES.length} 款`,
+              title: "遊戲天堂",
+              sub: GAMES.slice(0, 4).map((g) => g.title).join(" · ") + "…",
               cat: "game",
               items: GAMES,
               dialogId: "games-folder-dialog",
               onOpen: openGamesFolder,
-            }, nodes.length));
+            }));
           }
           if (TOOLS.length > 0) {
-            nodes.push(buildFolderCard({
-              label: "工具",
-              countText: `${TOOLS.length} 項工具`,
+            portals.push(buildPortalCard({
+              kicker: `TOOLBOX · ${TOOLS.length} 項`,
+              title: "工具百寶箱",
+              sub: TOOLS.slice(0, 4).map((t) => t.title).join(" · ") + "…",
               cat: "tool",
               items: TOOLS,
               dialogId: "tools-folder-dialog",
               onOpen: openToolsFolder,
-            }, nodes.length));
+            }));
           }
-          grid.replaceChildren(...nodes);
+          portalGrid.style.display = "";
+          portalGrid.replaceChildren(...portals);
+
+          const socialItems = LINKS.filter((item) => item.category === "social");
+          grid.replaceChildren(...socialItems.map((item, idx) => buildLinkCard(item, idx)));
+          bindTilt();
           return;
         }
+
+        portalGrid.style.display = "none";
+        portalGrid.replaceChildren();
 
         const filtered = LINKS.filter((item) => {
           const matchCat = state.filter === "all" || item.category === state.filter;
@@ -458,7 +478,107 @@ _________________________________
         btn.addEventListener("click", () => {
           state.filter = btn.dataset.filter || "all";
           filterButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-          // 每次進入頁面自動抓取 YouTube 最新影片
+          renderLinks();
+        });
+      });
+
+      // 即時搜尋
+      searchInput.addEventListener("input", (event) => {
+        state.query = event.target.value;
+        renderLinks();
+      });
+
+      // 捲動進度條
+      window.addEventListener("scroll", () => {
+        const maxScroll = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = maxScroll > 0 ? Math.min(100, (window.scrollY / maxScroll) * 100) : 0;
+        progressBar.style.inlineSize = `${pct}%`;
+      }, { passive: true });
+
+      // 卡片游標聚光燈效果
+      if (window.matchMedia("(hover: hover)").matches) {
+        const handleSpotlight = (event) => {
+          const card = event.target.closest(".link-card");
+          if (!card) return;
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+          card.style.setProperty("--my", `${event.clientY - rect.top}px`);
+        };
+        grid.addEventListener("pointermove", handleSpotlight);
+        folderGrid.addEventListener("pointermove", handleSpotlight);
+        toolsFolderGrid.addEventListener("pointermove", handleSpotlight);
+      }
+
+      // 輕量 3D 微傾斜互動（Bento 與入口卡片）
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const canHover = window.matchMedia("(hover: hover)").matches;
+      function bindTilt() {
+        if (!canHover || reduceMotion) return;
+        document.querySelectorAll(".tilt-surface").forEach((el) => {
+          if (el.dataset.tiltBound) return;
+          el.dataset.tiltBound = "1";
+          el.addEventListener("pointermove", (e) => {
+            const r = el.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width - 0.5;
+            const py = (e.clientY - r.top) / r.height - 0.5;
+            el.style.transform = `perspective(900px) rotateX(${-py * 2.6}deg) rotateY(${px * 3.2}deg) translateY(-2px)`;
+          });
+          el.addEventListener("pointerleave", () => {
+            el.style.transform = "";
+          });
+        });
+      }
+
+      // 角色打字機輪播
+      const typewriterEl = document.getElementById("typewriter");
+      const roles = (SITE_CONFIG.roles && SITE_CONFIG.roles.length) ? SITE_CONFIG.roles : ["開發者"];
+      if (typewriterEl) {
+        typewriterEl.textContent = roles[0];
+        if (!reduceMotion && roles.length > 1) {
+          let wordIdx = 0;
+          let charIdx = roles[0].length;
+          let deleting = true;
+          const tickType = () => {
+            const word = roles[wordIdx];
+            if (deleting) {
+              charIdx -= 1;
+              typewriterEl.textContent = word.slice(0, charIdx);
+              if (charIdx === 0) {
+                deleting = false;
+                wordIdx = (wordIdx + 1) % roles.length;
+                setTimeout(tickType, 320);
+                return;
+              }
+              setTimeout(tickType, 55);
+            } else {
+              charIdx += 1;
+              typewriterEl.textContent = word.slice(0, charIdx);
+              if (charIdx === word.length) {
+                deleting = true;
+                setTimeout(tickType, 2200);
+                return;
+              }
+              setTimeout(tickType, 95);
+            }
+          };
+          setTimeout(tickType, 2000);
+        }
+      }
+
+      // 輕量點擊波紋特效
+      if (!reduceMotion) {
+        window.addEventListener("pointerdown", (event) => {
+          if (event.target.closest("input, textarea")) return;
+          const ripple = document.createElement("span");
+          ripple.className = "click-ripple";
+          ripple.style.left = `${event.clientX}px`;
+          ripple.style.top = `${event.clientY}px`;
+          document.body.appendChild(ripple);
+          ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+        }, { passive: true });
+      }
+
+      // 每次進站自動抓取 YouTube 最新影片
       (async function loadLatestYouTube() {
         const channelId = SITE_CONFIG.youtubeChannelId || "UCizOHn5MJ7LV0aNwTtreGsg";
         const card = document.getElementById("yt-latest-card");
@@ -477,12 +597,10 @@ _________________________________
             thumb.alt = v.title;
           }
           if (v.pubDate) {
-            const formatted = String(v.pubDate).slice(0, 10).replaceAll("-", "/");
-            dateEl.textContent = formatted;
+            dateEl.textContent = String(v.pubDate).slice(0, 10).replaceAll("-", "/");
           }
         };
 
-        // 先顯示快取（避免載入時空白閃爍）
         try {
           const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
           if (cached) applyVideo(cached);
@@ -512,337 +630,12 @@ _________________________________
           };
           applyVideo(payload);
           try { localStorage.setItem(CACHE_KEY, JSON.stringify(payload)); } catch {}
-        } catch {
-          // 網路或 RSS 服務暫時異常時保留預設 / 快取影片
-        }
+        } catch {}
       })();
 
-      renderLinks();
-        });
-      });
-
-      // 即時搜尋
-      searchInput.addEventListener("input", (event) => {
-        state.query = event.target.value;
-        renderLinks();
-      });
-
-      const SOCIAL_ICON_SVG = {
-        github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.56 2.35 1.11 2.92.85.09-.66.35-1.11.63-1.37-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.49A10.21 10.21 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>',
-        youtube: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.26 5 12 5 12 5s-6.26 0-7.82.42A2.5 2.5 0 0 0 2.42 7.2 26.2 26.2 0 0 0 2 12a26.2 26.2 0 0 0 .42 4.81 2.5 2.5 0 0 0 1.76 1.77C5.74 19 12 19 12 19s6.26 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77A26.2 26.2 0 0 0 22 12a26.2 26.2 0 0 0-.42-4.81ZM10 15V9l5.2 3L10 15Z"/></svg>',
-        email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
-        discord: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="12" x="3" y="8" rx="3"/><path d="M12 4v4M8 14h.01M16 14h.01M9 17h6"/></svg>',
-        link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
-      };
-      const COPY_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
-
-      function applySiteConfig() {
-        document.title = SITE_CONFIG.pageTitle || SITE_CONFIG.siteTitle || "尾熊";
-        const siteTitleEl = document.getElementById("site-title");
-        if (siteTitleEl) siteTitleEl.textContent = SITE_CONFIG.siteTitle || "尾熊";
-        const bioEl = document.getElementById("bio-text");
-        if (bioEl) bioEl.textContent = SITE_CONFIG.bioText || "";
-        const worksHeadingEl = document.getElementById("works-heading");
-        if (worksHeadingEl) worksHeadingEl.textContent = SITE_CONFIG.worksHeading || "作品與連結";
-        if (SITE_CONFIG.searchPlaceholder) searchInput.placeholder = SITE_CONFIG.searchPlaceholder;
-        const footerNameEl = document.getElementById("footer-name");
-        if (footerNameEl) footerNameEl.textContent = SITE_CONFIG.footerName || SITE_CONFIG.siteTitle || "尾熊";
-
-        // 遊戲 ID 晶片（支援多組，點擊一鍵複製）
-        const gameIdsRow = document.getElementById("game-ids-row");
-        if (gameIdsRow) {
-          const chips = (SITE_CONFIG.gameIds || []).map((g) => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "uid-chip";
-            btn.title = `點擊複製 ${g.game} UID`;
-
-            const lbl = document.createElement("span");
-            lbl.className = "uid-label";
-            lbl.textContent = g.nickname ? `${g.game} · ${g.nickname}` : g.game;
-
-            const code = document.createElement("span");
-            code.textContent = g.uid ? `UID ${g.uid}` : "";
-
-            btn.append(lbl, code);
-            btn.insertAdjacentHTML("beforeend", COPY_ICON_SVG);
-            btn.addEventListener("click", async () => {
-              const copyVal = g.uid || g.nickname || g.game;
-              try {
-                await navigator.clipboard.writeText(copyVal);
-                showToast(`已複製 ${g.game}：${copyVal}`);
-              } catch {
-                showToast(`${g.game}：${copyVal}`);
-              }
-            });
-            return btn;
-          });
-          gameIdsRow.replaceChildren(...chips);
-        }
-
-        // 社群按鈕
-        const socialRow = document.getElementById("social-row");
-        if (socialRow) {
-          const socialNodes = (SITE_CONFIG.socials || []).map((s) => {
-            const a = document.createElement("a");
-            a.className = "icon-btn";
-            a.href = s.url;
-            if (!s.url.startsWith("mailto:")) {
-              a.target = "_blank";
-              a.rel = "noopener noreferrer";
-            }
-            a.setAttribute("aria-label", s.label);
-            a.insertAdjacentHTML("beforeend", SOCIAL_ICON_SVG[s.icon] || SOCIAL_ICON_SVG.link);
-            const span = document.createElement("span");
-            span.textContent = s.label;
-            a.appendChild(span);
-            return a;
-          });
-          socialRow.replaceChildren(...socialNodes);
-        }
-
-        // 常用技術標籤
-        const skillsEl = document.getElementById("skills");
-        if (skillsEl) {
-          const labelSpan = document.createElement("span");
-          labelSpan.className = "tech-label";
-          labelSpan.textContent = SITE_CONFIG.techLabel || "常用技術";
-          const tags = (SITE_CONFIG.techs || []).map((t) => {
-            const sp = document.createElement("span");
-            sp.className = "tech-tag";
-            sp.textContent = t;
-            return sp;
-          });
-          skillsEl.replaceChildren(labelSpan, ...tags);
-        }
-      }
       applySiteConfig();
-
-      // 捲動進度條
-      window.addEventListener("scroll", () => {
-        const maxScroll = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        const pct = maxScroll > 0 ? Math.min(100, (window.scrollY / maxScroll) * 100) : 0;
-        progressBar.style.inlineSize = `${pct}%`;
-      }, { passive: true });
-
-      // Dock 導覽按鈕
-      document.getElementById("dock-home").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-      document.getElementById("dock-works").addEventListener("click", () => document.getElementById("works").scrollIntoView({ behavior: "smooth" }));
-      document.getElementById("dock-skills").addEventListener("click", () => document.getElementById("skills").scrollIntoView({ behavior: "smooth" }));
-      document.getElementById("dock-terminal").addEventListener("click", toggleTerminal);
-      // 秘密終端機 (安全 DOM 輸出 + IME-safe Enter)
-      function toggleTerminal() {
-        const isOpen = terminal.classList.toggle("open");
-        terminal.setAttribute("aria-hidden", String(!isOpen));
-        if (isOpen) terminalInput.focus();
-      }
-
-      function printLine(text) {
-        const line = document.createElement("div");
-        line.textContent = text;
-        terminalOutput.appendChild(line);
-        terminalOutput.scrollTop = terminalOutput.scrollHeight;
-      }
-
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "/" && (event.ctrlKey || event.metaKey)) {
-          event.preventDefault();
-          toggleTerminal();
-        }
-      });
-
-      terminalInput.addEventListener("keydown", (event) => {
-        if (event.key === "Enter") {
-          event.preventDefault();
-          if (event.isComposing || event.keyCode === 229) return;
-          terminalForm.requestSubmit();
-        }
-      });
-
-      terminalForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const cmd = terminalInput.value.trim();
-        terminalInput.value = "";
-        if (!cmd) return;
-        printLine(`visitor@home:~$ ${cmd}`);
-        switch (cmd.toLowerCase()) {
-          case "help":
-            printLine("可用指令：help, ls, gravity, clear, exit");
-            break;
-          case "ls":
-            printLine("works.json  uid.txt  gravity_mode");
-            break;
-          case "clear":
-            terminalOutput.replaceChildren();
-            break;
-          case "gravity":
-            printLine("載入物理引擎...");
-            startGravity();
-            break;
-          case "exit":
-            toggleTerminal();
-            break;
-          default:
-            printLine(`找不到指令：${cmd}`);
-        }
-      });
-
-      // 物理引擎彩蛋（僅在觸發時才動態載入，含 SRI 驗證）
-      let physicsState = { active: false, engine: null, runner: null, timer: 0 };
-
-      function loadMatter() {
-        if (window.Matter) return Promise.resolve(window.Matter);
-        return new Promise((resolve, reject) => {
-          const script = document.createElement("script");
-          script.src = "https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js";
-          script.integrity = "sha384-OqQP3UcU7efkEYDRjGmQou2uEvzGFGRtwdYXTjnupeB9cWogSgQ4BOhyklFBYbBR";
-          script.crossOrigin = "anonymous";
-          script.referrerPolicy = "no-referrer";
-          script.onload = () => resolve(window.Matter);
-          script.onerror = () => reject(new Error("Matter.js load failed"));
-          document.head.appendChild(script);
-        });
-      }
-
-      async function startGravity() {
-        if (physicsState.active) return;
-        try {
-          const Matter = await loadMatter();
-          physicsState.active = true;
-          const abortBtn = document.createElement("button");
-          abortBtn.type = "button";
-          abortBtn.id = "abort-physics-btn";
-          abortBtn.className = "abort-physics-btn";
-          abortBtn.textContent = "恢復版面";
-          abortBtn.addEventListener("click", stopGravity);
-          document.body.appendChild(abortBtn);
-
-          const engine = Matter.Engine.create();
-          const targets = Array.from(document.querySelectorAll(".physics-body")).slice(0, 24);
-          const bodies = targets.map((el) => {
-            const rect = el.getBoundingClientRect();
-            el.dataset.origStyle = el.getAttribute("style") || "";
-            const body = Matter.Bodies.rectangle(
-              rect.left + rect.width / 2,
-              rect.top + rect.height / 2,
-              rect.width,
-              rect.height,
-              { restitution: 0.72, friction: 0.45 }
-            );
-            el.style.position = "fixed";
-            el.style.width = `${rect.width}px`;
-            el.style.height = `${rect.height}px`;
-            el.style.left = "0";
-            el.style.top = "0";
-            el.style.zIndex = "50";
-            return { el, body };
-          });
-
-          const wallOpts = { isStatic: true };
-          const w = window.innerWidth;
-          const h = window.innerHeight;
-          Matter.World.add(engine.world, [
-            Matter.Bodies.rectangle(w / 2, h + 50, w, 100, wallOpts),
-            Matter.Bodies.rectangle(-50, h / 2, 100, h, wallOpts),
-            Matter.Bodies.rectangle(w + 50, h / 2, 100, h, wallOpts),
-            ...bodies.map((b) => b.body),
-          ]);
-
-          const runner = Matter.Runner.create();
-          Matter.Runner.run(runner, engine);
-          physicsState.engine = engine;
-          physicsState.runner = runner;
-          physicsState.timer = window.setTimeout(stopGravity, 20000);
-
-          const tick = () => {
-            if (!physicsState.active) return;
-            for (const { el, body } of bodies) {
-              const x = body.position.x - el.offsetWidth / 2;
-              const y = body.position.y - el.offsetHeight / 2;
-              el.style.transform = `translate(${x}px, ${y}px) rotate(${body.angle}rad)`;
-            }
-            requestAnimationFrame(tick);
-          };
-          requestAnimationFrame(tick);
-        } catch {
-          printLine("物理引擎載入失敗。");
-        }
-      }
-
-      function stopGravity() {
-        if (!physicsState.active) return;
-        physicsState.active = false;
-        clearTimeout(physicsState.timer);
-        document.getElementById("abort-physics-btn")?.remove();
-        if (physicsState.runner && window.Matter) window.Matter.Runner.stop(physicsState.runner);
-        if (physicsState.engine && window.Matter) window.Matter.Engine.clear(physicsState.engine);
-        document.querySelectorAll(".physics-body").forEach((el) => {
-          el.setAttribute("style", el.dataset.origStyle || "");
-        });
-      }
-
-      // 卡片游標聚光燈效果
-      if (window.matchMedia("(hover: hover)").matches) {
-        const handleSpotlight = (event) => {
-          const card = event.target.closest(".link-card");
-          if (!card) return;
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
-          card.style.setProperty("--my", `${event.clientY - rect.top}px`);
-        };
-        grid.addEventListener("pointermove", handleSpotlight);
-        folderGrid.addEventListener("pointermove", handleSpotlight);
-        toolsFolderGrid.addEventListener("pointermove", handleSpotlight);
-      }
-
-      // 角色打字機效果
-      const typewriterEl = document.getElementById("typewriter");
-      const roles = (SITE_CONFIG.roles && SITE_CONFIG.roles.length) ? SITE_CONFIG.roles : ["開發者"];
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (typewriterEl && !reduceMotion) {
-        let wordIdx = 0;
-        let charIdx = roles[0].length;
-        let deleting = true;
-        const tickType = () => {
-          const word = roles[wordIdx];
-          if (deleting) {
-            charIdx -= 1;
-            typewriterEl.textContent = word.slice(0, charIdx);
-            if (charIdx === 0) {
-              deleting = false;
-              wordIdx = (wordIdx + 1) % roles.length;
-              setTimeout(tickType, 320);
-              return;
-            }
-            setTimeout(tickType, 55);
-          } else {
-            charIdx += 1;
-            typewriterEl.textContent = word.slice(0, charIdx);
-            if (charIdx === word.length) {
-              deleting = true;
-              setTimeout(tickType, 2200);
-              return;
-            }
-            setTimeout(tickType, 95);
-          }
-        };
-        setTimeout(tickType, 2000);
-      }
-
-      // 輕量點擊波紋特效
-      if (!reduceMotion) {
-        window.addEventListener("pointerdown", (event) => {
-          if (event.target.closest("input, textarea")) return;
-          const ripple = document.createElement("span");
-          ripple.className = "click-ripple";
-          ripple.style.left = `${event.clientX}px`;
-          ripple.style.top = `${event.clientY}px`;
-          document.body.appendChild(ripple);
-          ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
-        }, { passive: true });
-      }
-
       renderLinks();
+      bindTilt();
     })();
   </script>
 </body>
