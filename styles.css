@@ -1346,6 +1346,160 @@
     }
   }
 
+
+  /* --- Latest YouTube Video Card --- */
+  .yt-latest-section {
+    margin-block-start: clamp(1.35rem, 2.5vw, 1.85rem);
+  }
+
+  .yt-card {
+    display: grid;
+    grid-template-columns: 184px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.65rem;
+    padding-inline-end: 1rem;
+    border-radius: var(--radius-lg);
+    background:
+      linear-gradient(115deg, rgb(239 68 68 / 0.08), transparent 48%),
+      var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    transition:
+      transform var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out);
+
+    &:hover {
+      transform: translateY(-2px);
+      background:
+        linear-gradient(115deg, rgb(239 68 68 / 0.13), transparent 52%),
+        var(--bg-surface-hover);
+      border-color: rgb(239 68 68 / 0.4);
+
+      & .yt-thumb img {
+        transform: scale(1.05);
+      }
+
+      & .yt-play-badge {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      & .yt-cta {
+        color: #f87171;
+      }
+    }
+  }
+
+  @media (max-width: 600px) {
+    .yt-card {
+      grid-template-columns: 1fr;
+      padding: 0.65rem;
+      gap: 0.7rem;
+    }
+
+    .yt-cta {
+      display: none;
+    }
+  }
+
+  .yt-thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--bg-inset);
+    border: 1px solid rgb(255 255 255 / 0.06);
+
+    & img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      transition: transform var(--dur-normal) var(--ease-out);
+    }
+  }
+
+  .yt-play-badge {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgb(0 0 0 / 0.34);
+    opacity: 0.85;
+    transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+
+    & span {
+      inline-size: 34px;
+      block-size: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #ef4444;
+      color: #fff;
+      box-shadow: 0 6px 16px rgb(0 0 0 / 0.45);
+
+      & svg {
+        inline-size: 15px;
+        block-size: 15px;
+        margin-inline-start: 2px;
+      }
+    }
+  }
+
+  .yt-body {
+    min-inline-size: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .yt-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+
+  .yt-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.12rem 0.5rem;
+    border-radius: var(--radius-full);
+    background: rgb(239 68 68 / 0.14);
+    border: 1px solid rgb(239 68 68 / 0.32);
+    color: #fca5a5;
+    font-weight: 600;
+  }
+
+  .yt-title {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.38;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .yt-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    transition: color var(--dur-fast) var(--ease-out);
+
+    & svg {
+      inline-size: 14px;
+      block-size: 14px;
+    }
+  }
+
 /* ---------- 4. Utilities ---------- */
 @layer utilities {
   .visually-hidden {
