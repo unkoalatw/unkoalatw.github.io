@@ -1250,6 +1250,8 @@
     }
 
     &[open] {
+      display: flex;
+      flex-direction: column;
       animation: dialog-in 200ms var(--ease-out);
     }
   }
@@ -1287,6 +1289,7 @@
   }
 
   .folder-dialog-head {
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1317,11 +1320,18 @@
   }
 
   .folder-dialog-grid {
+    flex: 1;
+    min-block-size: 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
     gap: 0.65rem;
     padding: 1.15rem 1.25rem 1.35rem;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   }
 
   @media (max-width: 480px) {
